@@ -1,0 +1,48 @@
+name: Build Android APK
+
+# Runs on GitHub's own ubuntu-latest runners, which come with the Android
+# SDK + Gradle already set up — exactly what a sandboxed dev environment
+# without SDK access (like the one this repo was built in) can't do itself.
+#
+# After this runs once (push to main, or click "Run workflow" above), open
+# the finished run and download the "skill-issue-debug-apk" artifact — a
+# real installable .apk, built from this exact code, for free.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the static site
+        run: npx vite build --config vite.web.config.ts
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skill-issue-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
