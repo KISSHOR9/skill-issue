@@ -1,0 +1,19 @@
+name: Verify project
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local file exclusions
+        run: |
+          for file in .env .env.local android/local.properties signing.jks signing.keystore; do
+            git check-ignore -q -- "$file" || exit 1
+          done
+          if git check-ignore -q -- .env.example; then exit 1; fi
