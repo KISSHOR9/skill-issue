@@ -1,3 +1,4 @@
+const location={hostname:'localhost'}
 const test=require('node:test'),assert=require('node:assert/strict')
 const page=require('node:fs').readFileSync('public/index.html','utf8')
 const shop=page.slice(page.indexOf('const creditPacks='),page.indexOf('\n}',page.indexOf('function openCredits('))+2)
