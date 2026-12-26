@@ -1,0 +1,6 @@
+const fs=require('node:fs')
+const {execFileSync}=require('node:child_process')
+execFileSync(process.execPath,['build.cjs'],{cwd:'../cloud',stdio:'inherit'})
+fs.mkdirSync('dist',{recursive:true})
+for(const name of ['index.html','ads.txt'])fs.copyFileSync('../cloud/dist/'+name,'dist/'+name)
+fs.copyFileSync('gateway.mjs','dist/_worker.js')
