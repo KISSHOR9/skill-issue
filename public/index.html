@@ -196,11 +196,11 @@ if(h5Sandbox){
  setTimeout(()=>{if(!h5Ready)h5Status('Unavailable')},9000)
 }
 const creditPacks=[
- ['Panic skip',8,0,'One level skip'],
- ['Fresh face',39,1,'A 40-credit character'],
- ['Tilt mode',59,6,'A 65-credit character'],
- ['Final boss',89,21,'Any one character sold for credits'],
- ['Full cast',249,91,'All five credit-priced characters']
+ ['Panic skip',20,0,'2 skips + 4 credits left'],
+ ['Fresh face',50,5,'55 credits for skins or skips'],
+ ['Tilt mode',100,20,'Up to 15 level skips'],
+ ['Full cast',250,90,'All five credit-priced characters'],
+ ['Final boss',800,320,'Best value · 40% bonus']
 ];
 let addShopCredit;
 function askReward(button,kind,grant,modal){
@@ -277,7 +277,7 @@ function openCredits(balance){
   title.textContent=['Coward Credits','Checkout preview','Demo complete'][phase];
   if(phase===0){
    Array.from(grid.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(selected===j)));
-   summary.innerHTML='<b>₹1 per credit · '+total+' total</b><span>'+use+'</span>';
+   summary.innerHTML='<b>₹1 per base credit · '+total+' total</b><span>'+use+'</span>';
    next.textContent='Demo · ₹'+price+' →';
   }else if(phase===1){
    review.innerHTML=`<div><strong>${name}</strong><p>${price} credits + ${bonus} bonus</p><p>Balance preview · ${balance} → ${balance+total}</p></div><div><strong>₹${price}</strong><p>${total} credits total</p><button type="button">← Change pack</button></div>`;
