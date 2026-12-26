@@ -25,20 +25,17 @@ function accountButton(modal,render){
  btn.style.cssText='width:auto;padding:4px 8px;font:600 12px system-ui;color:#ffd36b'
  btn.type='button'
  modal.querySelector('header').insertBefore(btn,modal.querySelector('header span'))
- const label=()=>btn.textContent=wallet?'Wallet '+wallet.balance+' · Sign out':'Sign in'
+ const label=()=>btn.textContent=wallet?'Wallet '+wallet.balance+' · Sign out':'Wallet'
  label()
  btn.onclick=async()=>{
   if(h5Busy)return
   btn.disabled=true
   try{
-   if(wallet){await rpc('logout');wallet=null}
+   if(wallet){if(!confirm('You need your saved wallet key to sign in again. Sign out?'))return;await rpc('logout');wallet=null}
    else{
-    const email=prompt('Enter your email to sign in or create a wallet')?.trim()
-    if(!email)return
-    await rpc('login',{email})
-    const code=prompt('Enter the sign-in code sent to your email')?.trim()
-    if(!code)return
-    await rpc('login',{email,code})
+    const input=await walletDialog()
+    if(!input)return
+    await rpc('login',input)
     wallet=await rpc('wallet')
    }
    label();render()
@@ -46,4 +43,33 @@ function accountButton(modal,render){
   finally{btn.disabled=false}
  }
  return label
+}
+function walletDialog(){
+ return new Promise(resolve=>{
+  const box=document.createElement('dialog')
+  box.style.cssText='margin:auto;width:min(92vw,420px);max-height:90dvh;overflow:auto;border:1px solid #665135;background:#161412;color:#fff4df;border-radius:18px;padding:18px;font:15px/1.45 system-ui'
+  box.innerHTML='<form style="display:grid;gap:12px"><b style="font-size:21px">Coward Wallet</b><p>Purchased credits follow your wallet. Earned credits stay on this device.</p><input aria-label="Wallet key" placeholder="Paste saved wallet key" autocomplete="off" spellcheck="false" type="password" style="font:16px monospace;border:1px solid #806b49;padding:10px;width:100%;border-radius:8px"><small role="status">Signing in ends your other session.</small><button style="background:#ffd36b;color:#17130c;font-weight:bold">Sign in</button><button type="button">Create a wallet</button><button type="button">Cancel</button></form>'
+  const [submit,make,cancel]=box.querySelectorAll('button'),field=box.querySelector('input'),msg=box.querySelector('small')
+  for(const b of [submit,make,cancel])b.style.cssText+=';padding:10px;border-radius:10px;border:1px solid #73654c'
+  let code='',result=null
+  make.onclick=async()=>{
+   if(!code){
+    code='si_'+Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')
+    field.type='text';field.value=code;field.readOnly=true
+    msg.textContent='Save this private key in a password manager. No recovery if lost. Never share it.'
+    submit.textContent='I saved my key · Activate wallet'
+    make.textContent='Copy private key'
+   }else{
+    try{await navigator.clipboard.writeText(code);make.textContent='Copied'}catch{field.select()}
+   }
+  }
+  cancel.onclick=()=>box.close()
+  box.querySelector('form').onsubmit=event=>{
+   event.preventDefault()
+   if(!/^si_[a-f0-9]{48}$/.test(field.value.trim())){msg.textContent='Check your wallet key.';return}
+   result={code:code||field.value.trim(),create:!!code};box.close()
+  }
+  box.onclose=()=>{box.remove();resolve(result)}
+  document.body.appendChild(box);box.showModal()
+ })
 }

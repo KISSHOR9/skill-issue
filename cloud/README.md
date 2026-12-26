@@ -1,10 +1,10 @@
 # Skill Issue on Workers
 
-Run from cloud/ with Node 22 or later. Build with `node build.cjs`, run `node --test worker.test.mjs`. For the isolated database test install @electric-sql/pglite@0.6.4 locally and run `node wallet.test.mjs`. Never publish the project root. Only dist/ is public.
+Run node build.cjs and node --test worker.test.mjs d1.test.mjs from cloud/ using Node 24. The D1 tests use an in-memory SQLite adapter and simulated Razorpay responses.
 
-Connect KISSHOR9/skill-issue to Workers Builds, branch cloud-wallet, root cloud, build command node build.cjs, deploy command npx wrangler deploy. Wrangler builds dist again from ../public/index.html. The old Vercel app remains independent. Check /api/config. Default deployments serve the game with paid features and ads off.
+Workers Builds deploys from main at repository root. Wrangler provisions DB automatically. Tables are created on first API use. Do not change the binding or database name. Supabase files are historical only. Do not apply wallet.sql.
 
-Use an empty dedicated Supabase project. Apply wallet.sql once. Use a publishable key and a new sb_secret key, not legacy JWT keys. Configure email OTP by adding {{ .Token }} to the Magic Link template. Configure production SMTP and authentication rate limits before public use. Restrict OTP abuse with Worker rate limiting. Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_SECRET_KEY as Worker secrets. Sign in again when the session expires. Earned progress stays browser-local per origin. Purchased balance is separate. Purchases use local credits first when sufficient, otherwise prompt for the full wallet cost. Replaying a wallet unlock restores it for that account without a second debit.
+Wallet uses a randomly generated 192-bit private key. Store the key privately before activating. There is no recovery. Sign-in invalidates the old session. Purchased credits and unlocks persist in D1. Free progress is browser-local. Before real payments, add rate limits for login and order creation, review recovery, refunds and device sharing, and test the payment flow in an isolated environment.
 
 In Razorpay approve the new domain and enable auto capture. Configure payment.captured at https://YOUR-DOMAIN/api/webhook. Set matching RAZORPAY_WEBHOOK_SECRET plus RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in Worker secrets. Do not expose these through build variables. Only set PAYMENTS=live after account, authentication and webhook setup. Before launch verify delayed capture, refunds handling (manual reconciliation required), session expiry and recovery. No live transactions run by tests.
 

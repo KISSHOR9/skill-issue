@@ -1,0 +1,53 @@
+import {DatabaseSync} from 'node:sqlite'
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {createHmac,randomBytes} from 'node:crypto'
+import worker from './worker.mjs'
+const sql=new DatabaseSync(':memory:')
+const DB={prepare(q){
+ let args=[]
+ function execute(method){
+  const stmt=sql.prepare(q)
+  return /\?1/.test(q)?stmt[method](Object.fromEntries(args.map((v,i)=>['?'+(i+1),v]))):stmt[method](...args)
+ }
+ return {bind(...v){args=v;return this},async run(){return {meta:execute('run')}},async first(){return execute('get')}}
+},batch:xs=>Promise.all(xs.map(x=>x.run()))}
+const env={DB,RAZORPAY_KEY_ID:'rzp_live_mock',RAZORPAY_KEY_SECRET:crypto.randomUUID(),RAZORPAY_WEBHOOK_SECRET:crypto.randomUUID(),PAYMENTS:'live'}
+const origin='https://example.org'
+let cookie=''
+const send=(route,body={},headers={})=>worker.fetch(new Request(origin+'/api/'+route,{method:'POST',headers:{origin,cookie,'Content-Type':'application/json',...headers},body:JSON.stringify(body)}),env)
+const sign=(key,b)=>createHmac('sha256',key).update(b).digest('hex')
+test('D1 wallet sessions, capture, replay and spending',async t=>{
+ let amount,status='captured'
+ t.mock.method(globalThis,'fetch',async(url,opt)=>{
+  if(url.endsWith('/orders')){
+   amount=JSON.parse(opt.body).amount
+   return Response.json({id:'order_'+amount,amount,currency:'INR'})
+  }
+  return Response.json({id:'pay_abc',amount,status,currency:'INR',order_id:'order_'+amount})
+ })
+ const code='si_'+randomBytes(24).toString('hex')
+ assert.equal((await send('wallet')).status,401)
+ assert.equal((await send('login',{code})).status,401)
+ const login=async create=>{
+  let r=await send('login',{code,create})
+  assert.equal(r.status,200)
+  cookie=r.headers.get('set-cookie').split(';')[0]
+ }
+ await login(true)
+ assert.equal((await send('create-order',{amount:1})).status,400)
+ for(const price of [80000,25000,10000,5000,2000])assert.equal((await send('create-order',{amount:price})).status,200)
+ const b={razorpay_order_id:'order_2000',razorpay_payment_id:'pay_abc',razorpay_signature:sign(env.RAZORPAY_KEY_SECRET,'order_2000|pay_abc')}
+ assert.equal((await send('verify-payment',{...b,razorpay_signature:'0'.repeat(64)})).status,400)
+ status='authorized';assert.equal((await send('verify-payment',b)).status,409);status='captured'
+ assert.equal((await send('verify-payment',b)).status,200)
+ const event={event:'payment.captured',payload:{payment:{entity:{id:'pay_abc',order_id:'order_2000'}}}}
+ assert.equal((await send('webhook',event)).status,400)
+ assert.equal((await send('webhook',event,{'x-razorpay-signature':sign(env.RAZORPAY_WEBHOOK_SECRET,JSON.stringify(event))})).status,200)
+ assert.equal((await (await send('wallet')).json()).balance,20)
+ for(let i=0;i<2;i++)assert.equal((await send('unlock',{item:'skip:1'})).status,200)
+ assert.equal((await send('unlock',{item:'robot'})).status,409)
+ await send('logout');assert.equal((await send('wallet')).status,401)
+ await login(false)
+ assert.deepEqual(await (await send('wallet')).json(),{balance:12,items:['skip:1']})
+})
