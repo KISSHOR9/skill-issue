@@ -1,0 +1,1 @@
+{"name":"skill-issue","private":true,"scripts":{"test":"node --test tests/*.test.js"},"dependencies":{"razorpay":"^2.9.9"}}
