@@ -13,7 +13,8 @@ export default {async fetch(req,e){
  if(!path.startsWith('/api/'))return e.ASSETS.fetch(req)
  const db=e.DB
  const accounts=!!db
- const payments=accounts&&e.PAYMENTS==='live'&&e.RAZORPAY_KEY_ID?.startsWith('rzp_live_')&&!!e.RAZORPAY_KEY_SECRET&&!!e.RAZORPAY_WEBHOOK_SECRET
+ const configured=accounts&&e.RAZORPAY_KEY_ID?.startsWith('rzp_live_')&&!!e.RAZORPAY_KEY_SECRET&&!!e.RAZORPAY_WEBHOOK_SECRET
+ const payments=configured&&e.PAYMENTS==='live'
  if(path==='/api/config')return json({accounts,payments:!!payments,ads:e.H5_APPROVED==='yes'})
  if(!accounts)return json({error:'Wallet unavailable'},503)
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return invalid()
@@ -59,7 +60,7 @@ export default {async fetch(req,e){
    if(!await spend(db,uid,b.item))return json({error:'Invalid item or insufficient balance'},409)
    return await wallet()
   }
-  if(!payments)return json({error:'Purchases unavailable'},503)
+  if(!configured||(!hook&&!payments))return json({error:'Purchases unavailable'},503)
   if(path==='/api/create-order'){
    const amount=b.amount
    if(!Number.isInteger(amount)||!packs[amount])return invalid()
