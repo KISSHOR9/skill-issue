@@ -1,11 +1,11 @@
-Jump button ki leave kavala?|Half day|Resign|Lunch lopu inkoka death.|Notice period 99 levels.
+Does your jump button need a break?|Half a day|It quit|Another death before lunch.|It owes us 99 levels.
 Who sent you here?|Friend|Algorithm|Block that friend.|It knows what you deserve.
 Your last jump was…|Art|Lag|Abstract. Very abstract.|Offline lag. Revolutionary.
 Exam tomorrow?|Yes|No|Good luck explaining this chapter.|Then why are you failing?
 Trust the next flag?|Obviously|Never|Excellent. It asked about you.|It has feelings too.
-What is 2 + 2?|4|Skip|Calculator close chey.|Even maths got skipped.
+What is 2 + 2?|4|Skip|Put the calculator away.|Even maths got skipped.
 Pick a superpower.|Flight|Timing|Ceiling says hello.|Start with the basics.
-Biryani lo elaichi?|Remove|Eat|Remove spikes kuda cheyyala?|Fear has left the chat.
+Cardamom in your rice?|Remove it|Eat it|Want me to remove the spikes too?|Fear has left the chat.
 Need a checkpoint?|Please|Easy bro|Request seen at 2 AM.|Recording that for later.
 Who controls the thumb?|Me|Ghost|Take responsibility then.|Give it back to the ghost.
 Pick your excuse.|Sweat|Screen|Towel DLC pending.|The screen filed a complaint.
@@ -13,9 +13,9 @@ Did you read the sign?|Yes|What sign?|There was no sign.|Passed the eye test. Ba
 Rate gravity.|One star|Five stars|Refund denied.|It loves you back.
 Should I slow down?|Yes|Faster|Buffering sympathy…|Bold for a pedestrian.
 Group project role?|Leader|Observer|Lead us past one spike.|That explains the gameplay.
-Attendance entha?|75%|Secret|Jump attendance check cheddama?|Shortage confirmed.
+How is your attendance?|75%|Secret|Should we count missed jumps too?|That low, huh?
 Choose a side.|Left|Right|We only run right.|Finally a correct input.
-Last try pakka?|Pakka|One more|Screenshot teeskunna.|You said that yesterday.
+Last try for real?|Promise|One more|I took a screenshot.|You said that yesterday.
 Which is sharper?|My mind|Spikes|Let's test that.|First-hand research?
 Remember the pattern?|Yes|Which one?|Close your eyes then.|Exactly.
 Select difficulty.|Easy|Peaceful|Easy left the server.|Try Settings → Exit.
@@ -26,13 +26,13 @@ Pick a snack.|Chips|Air|Crunchy like that landing.|Enjoy it mid-jump.
 Is the floor real?|Mostly|No|Mostly is doing a lot here.|Smart. Now land.
 Can you count to three?|Yes|Three|Then stop jumping at two.|Skipped the tutorial again.
 Turn on autopilot?|Enable|Manual|Pilot just ejected.|Hands on the screen please.
-Tea or coffee?|Chai|Coffee|Two sugars. Zero reflexes.|Still asleep somehow.
+Tea or coffee?|Tea|Coffee|Two sugars. Zero reflexes.|Still asleep somehow.
 Save your progress?|Save|Delete|Saved your embarrassing bits.|Relax. I kept the receipts.
 How confident are you?|100%|1%|That will age well.|Finally some accurate stats.
 Pick a pet.|Cat|Dog|Nine lives still won't do.|Good boy. Bad jump.
 How many tabs open?|One|Too many|Full focus. Same result.|Close the one called excuses.
 Do you need glasses?|Yes|No|Next flag is still fake-ish.|Then you saw that coming.
-OTP cheppu.|0000|No way|Four zeros. Like your score.|Good. Never share it.
+Pick a lucky number.|Zero|Seven|Your score agrees.|The spikes picked eight.
 Can spikes swim?|Yes|No|Great. Avoid water too.|They're learning.
 Which way is up?|↑|Depends|Tell your thumb.|Found the philosopher.
 Are we there yet?|Almost|Where?|Classic trap answer.|Same question from the flag.
@@ -43,8 +43,8 @@ What's your strategy?|Vibes|Memory|Vibes have no hitbox.|Remember this interrupt
 Is this question annoying?|Very|More|Feedback celebrated.|Added to the queue.
 Do you want a hint?|Yes|No|Don't stand inside triangles.|Independent research continues.
 Choose your timeout.|Now|Later|This was it.|Debt collected next jump.
-Phone battery entha?|Low|Full|Charger kanna timing important.|Whole day waste cheyochu.
-Pizza last slice evariki?|Naaku|Friend ki|Greedy jump incoming.|Send them a duel too.
+How much battery is left?|Low|Full|Your timing needs a recharge.|There goes your afternoon.
+Who gets the last pizza slice?|Me|My friend|Greedy jump incoming.|Send them a duel too.
 Can you hear silence?|Yes|What?|Good. No voice lines.|Exactly.
 Should the flag apologise?|Yes|I'll do it|It sent a red flag.|Make it heartfelt.
 What scares you most?|Results|Retry|Marks loading…|This button knows you.
