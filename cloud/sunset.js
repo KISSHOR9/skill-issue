@@ -38,7 +38,7 @@ function SunsetHome({save,level,onStart,onToggleMute,onOpenSelect,onOpenStats,on
   el('div',{className:'sunStage'},
    el('img',{className:'sunLogo',src:'/sunset/logo.webp',alt:'Skill Issue'}),
    button(save.totalDeaths||level>1?'CONTINUE':'PLAY',()=>h5Placement('start',onStart),{className:'sunPlay','data-autofocus':true}),
-   el('div',{className:'sunStats'},save.totalDeaths+' deaths   |   ',el('b',null,'LV '+String(level).padStart(3,'0')))),
+   el('div',{className:'sunStats'},save.totalDeaths+(save.totalDeaths===1?' death':' deaths')+'   |   ',el('b',null,'LV '+String(level).padStart(3,'0')))),
   el('div',{className:'sunScene','aria-hidden':true},el('i'),el('span',null,'▲▲▲'),el('b',null,'⚑')),
   el('nav',null,button('📅 Daily',()=>open('daily')),button('▦ Levels',onOpenSelect),
    button('👾 Characters',onOpenCast,{'data-open-cast':true}),button('📊 My record',onOpenStats),
