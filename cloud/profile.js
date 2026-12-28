@@ -41,7 +41,7 @@ function ArcProfile({done}){
    el('input',{placeholder:'Nickname',value:name,maxLength:16,onChange:e=>rename(e.target.value)}),
    act('Save profile',save),act('Sign out',async()=>{try{await rpc('signout');arcPlayer=null;done()}catch(e){tell(e.message)}}),
    el('output',null,msg),
-   ['Classic','Memes','Cool'].map((group,g)=>el('section',{key:group},el('h2',null,group),
+   ['Classic','Memes','Cool','Comic'].map((group,g)=>el('section',{key:group},el('h2',null,group),
     el('div',{className:'arcFaces'},Array.from({length:16},(_,i)=>{
      const n=g*16+i+1
      return el('button',{key:n,'aria-pressed':avatar===n,onClick:()=>pick(n)},el('img',{alt:group+' '+(i+1),src:'/avatars/'+n+'.webp'}))

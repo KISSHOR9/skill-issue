@@ -51,7 +51,7 @@ export async function player(db,path,b,req,client,json){
   return json({ok:true},200,set('player','',0))
  }
  if(path==='/api/profile'){
-  if(typeof b.name!=='string'||!/^[a-zA-Z0-9_]{3,16}$/.test(b.name)||!Number.isInteger(b.avatar)||b.avatar<1||b.avatar>48)return json({error:'Use 3–16 letters, numbers or underscores and select an avatar.'},400)
+  if(typeof b.name!=='string'||!/^[a-zA-Z0-9_]{3,16}$/.test(b.name)||!Number.isInteger(b.avatar)||b.avatar<1||b.avatar>64)return json({error:'Use 3–16 letters, numbers or underscores and select an avatar.'},400)
   await db.prepare('UPDATE players SET name=?,avatar=? WHERE owner=?').bind(b.name,b.avatar,user.owner).run()
   return json({name:b.name,avatar:b.avatar})
  }

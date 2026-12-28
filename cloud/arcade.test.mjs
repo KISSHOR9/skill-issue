@@ -46,3 +46,24 @@ test('one daily claim on this device',()=>{
  run('claim().props.onClick()')
  assert.equal(run('save.cowardCredits'),11)
 })
+test('all campaigns clear with timed full jumps, without skips or shields',()=>{
+ run(part('function x(e,t,n){return Math.max','var ee=')+part('function springTraps(sim)','function Te(e,t)')+';arcRun=null')
+ const {k,me,Ce}=ctx
+ for(let level=1;level<=100;level++){
+  const course=k(level),sim=me(course,{})
+  assert.ok(course.speed>=568)
+  const centers=[]
+  for(const h of course.hazards){
+   if(['bait','flag','overspike'].includes(h.kind))continue
+   const x=(h.slideTo??h.x)+h.w/2
+   if(x-(centers.at(-1)??-Infinity)>150)centers.push(x)
+   else centers[centers.length-1]=(centers.at(-1)+x)/2
+  }
+  for(let frame=0;frame<2400&&!sim.dead&&!sim.won;frame++){
+   const jump=centers[0]-sim.player.x-15<=course.speed*.26
+   if(jump)centers.shift()
+   Ce(sim,1/60,{jumpPressed:jump,jumpHeld:true})
+  }
+  assert.ok(sim.won,'Level '+level+' '+sim.stats.deathCause+' at '+sim.player.x)
+ }
+})
