@@ -72,8 +72,8 @@ test('daily scores are scoped, replay safe and keep the lowest count',async t=>{
  assert.equal(login.status,200)
  cookie=login.headers.get('set-cookie').split(';')[0]
  assert.equal((await send('daily-start',{day})).status,403)
- assert.equal((await send('profile',{name:'Test',avatar:49})).status,400)
- assert.equal((await send('profile',{name:'Test',avatar:48})).status,200)
+ assert.equal((await send('profile',{name:'Test',avatar:65})).status,400)
+ assert.equal((await send('profile',{name:'Test',avatar:64})).status,200)
  for(const deaths of [4,8,2]){
   const {nonce}=await (await send('daily-start',{day})).json()
   const finish=d=>send('daily-finish',{day,nonce,deaths:d})
@@ -84,7 +84,7 @@ test('daily scores are scoped, replay safe and keep the lowest count',async t=>{
   assert.equal((await finish(deaths)).status,409)
  }
  const {results}=await (await send('daily-board')).json()
- assert.deepEqual(results,[{alias:results[0].alias,best:2,name:'Test',avatar:48}])
+ assert.deepEqual(results,[{alias:results[0].alias,best:2,name:'Test',avatar:64}])
 })
 test('Vercel origin reaches the Worker but unknown origins cannot post',async()=>{
  const route='google-nonce'
