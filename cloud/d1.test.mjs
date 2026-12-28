@@ -86,3 +86,8 @@ test('daily scores are scoped, replay safe and keep the lowest count',async t=>{
  const {results}=await (await send('daily-board')).json()
  assert.deepEqual(results,[{alias:results[0].alias,best:2,name:'Test',avatar:48}])
 })
+test('Vercel origin reaches the Worker but unknown origins cannot post',async()=>{
+ const route='google-nonce'
+ assert.equal((await send(route,{},{origin:'https://skillissue-rage.vercel.app'})).status,200)
+ assert.equal((await send(route,{},{origin:'https://evil.example'})).status,403)
+})

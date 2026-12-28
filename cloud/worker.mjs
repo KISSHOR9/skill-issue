@@ -21,7 +21,7 @@ export default {async fetch(req,e){
  if(!accounts)return json({error:'Wallet unavailable'},503)
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return invalid()
  const hook=path==='/api/webhook'
- if(!hook&&req.headers.get('origin')!==url.origin)return json({error:'Invalid origin'},403)
+ if(!hook&&![url.origin,'https://skillissue-rage.vercel.app'].includes(req.headers.get('origin')))return json({error:'Invalid origin'},403)
  const raw=await req.text()
  if(raw.length>65536)return invalid()
  let b
