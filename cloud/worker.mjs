@@ -1,3 +1,5 @@
+import {player} from './profile.mjs'
+import {daily} from './daily.mjs'
 import {init,readWallet,spend,digest} from './d1.mjs'
 const packs={2000:20,5000:55,10000:120,25000:340,80000:1120}
 const json=(v,status=200,headers={})=>Response.json(v,{status,headers:{'Cache-Control':'no-store',...headers}})
@@ -15,11 +17,11 @@ export default {async fetch(req,e){
  const accounts=!!db
  const configured=accounts&&e.RAZORPAY_KEY_ID?.startsWith('rzp_live_')&&!!e.RAZORPAY_KEY_SECRET&&!!e.RAZORPAY_WEBHOOK_SECRET
  const payments=configured&&e.PAYMENTS==='live'
- if(path==='/api/config')return json({accounts,payments:!!payments,ads:e.H5_APPROVED==='yes'})
+ if(path==='/api/config')return json({accounts,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
  if(!accounts)return json({error:'Wallet unavailable'},503)
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return invalid()
  const hook=path==='/api/webhook'
- if(!hook&&req.headers.get('origin')!==url.origin)return json({error:'Invalid origin'},403)
+ if(!hook&&![url.origin,'https://skillissue-rage.vercel.app'].includes(req.headers.get('origin')))return json({error:'Invalid origin'},403)
  const raw=await req.text()
  if(raw.length>65536)return invalid()
  let b
@@ -46,6 +48,12 @@ export default {async fetch(req,e){
    ).bind(await digest(session),owner).run()
    if(!result.meta.changes)return json({error:'Wallet key not recognized or already registered'},401)
    return cookie(session,2592000)
+  }
+  if(['google-nonce','google-login','profile','me','signout','daily-start','daily-finish','daily-board'].includes(path.slice(5))){
+   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json)
+   if(path==='/api/daily-board')return await daily(db,path,b,null,json)
+   if(typeof result!=='string')return result
+   return await daily(db,path,b,result,json)
   }
   let uid=null
   if(!hook){

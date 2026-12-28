@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd cloud && node build.cjs",
+  "outputDirectory": "cloud/dist",
+  "rewrites": [
+    {"source": "/game-api/:route", "destination": "https://skill-issue.cherukupallykishor.workers.dev/api/:route"}
+  ]
+}
