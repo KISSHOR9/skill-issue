@@ -1,3 +1,4 @@
+import {daily} from './daily.mjs'
 import {init,readWallet,spend,digest} from './d1.mjs'
 const packs={2000:20,5000:55,10000:120,25000:340,80000:1120}
 const json=(v,status=200,headers={})=>Response.json(v,{status,headers:{'Cache-Control':'no-store',...headers}})
@@ -47,12 +48,14 @@ export default {async fetch(req,e){
    if(!result.meta.changes)return json({error:'Wallet key not recognized or already registered'},401)
    return cookie(session,2592000)
   }
+  if(path==='/api/daily-board')return await daily(db,path,b,null,json)
   let uid=null
   if(!hook){
    if(!token)return json({error:'Sign in first'},401)
    uid=(await db.prepare('SELECT owner FROM wallets WHERE session=? AND expires>unixepoch()').bind(await digest(token)).first())?.owner
    if(!uid)return json({error:'Sign in again'},401)
   }
+  if(path==='/api/daily-start'||path==='/api/daily-finish')return await daily(db,path,b,uid,json)
   const wallet=async()=>json(await readWallet(db,uid))
   if(path==='/api/wallet')return await wallet()
   if(path==='/api/unlock'){

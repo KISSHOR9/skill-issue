@@ -10,7 +10,7 @@ const DB={prepare(q){
   const stmt=sql.prepare(q)
   return /\?1/.test(q)?stmt[method](Object.fromEntries(args.map((v,i)=>['?'+(i+1),v]))):stmt[method](...args)
  }
- return {bind(...v){args=v;return this},async run(){return {meta:execute('run')}},async first(){return execute('get')}}
+ return {bind(...v){args=v;return this},async run(){return {meta:execute('run')}},async all(){return {results:execute('all')}},async first(){return execute('get')}}
 },batch:xs=>Promise.all(xs.map(x=>x.run()))}
 const env={DB,RAZORPAY_KEY_ID:'rzp_live_mock',RAZORPAY_KEY_SECRET:crypto.randomUUID(),RAZORPAY_WEBHOOK_SECRET:crypto.randomUUID(),PAYMENTS:'live'}
 const origin='https://example.org'
@@ -50,4 +50,21 @@ test('D1 wallet sessions, capture, replay and spending',async t=>{
  await send('logout');assert.equal((await send('wallet')).status,401)
  await login(false)
  assert.deepEqual(await (await send('wallet')).json(),{balance:12,items:['skip:1']})
+})
+test('daily scores are scoped, replay safe and keep the lowest count',async()=>{
+ cookie=''
+ const {day}=await (await send('daily-board')).json()
+ assert.equal((await send('daily-start',{day})).status,401)
+ cookie=(await send('login',{code:'si_'+randomBytes(24).toString('hex'),create:true})).headers.get('set-cookie').split(';')[0]
+ for(const deaths of [4,8,2]){
+  const {nonce}=await (await send('daily-start',{day})).json()
+  const finish=d=>send('daily-finish',{day,nonce,deaths:d})
+  assert.equal((await finish(deaths)).status,409)
+  sql.exec('UPDATE daily_runs SET started=started-20')
+  assert.equal((await finish(-1)).status,400)
+  assert.equal((await finish(deaths)).status,200)
+  assert.equal((await finish(deaths)).status,409)
+ }
+ const {results}=await (await send('daily-board')).json()
+ assert.deepEqual(results,[{alias:results[0].alias,best:2}])
 })

@@ -1,0 +1,48 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {readFileSync} from 'node:fs'
+import vm from 'node:vm'
+process.chdir(new URL('.',import.meta.url).pathname)
+execFileSync(process.execPath,['build.cjs'])
+const src=readFileSync('dist/index.html','utf8').split('<script type="module">')[1].split('</script>')[0]
+execFileSync(process.execPath,['--input-type=module','--check'],{input:src})
+function part(a,b){
+ const i=src.lastIndexOf(a),j=src.indexOf(b,i)
+ assert.ok(i>=0&&j>i,a)
+ return src.slice(i,j)
+}
+const mem=new Map()
+const ctx=vm.createContext({location:{hash:'#duel=2026-12-28.3'},Ur:k=>mem.get(k),Wr:(k,v)=>mem.set(k,v),wallet:null,
+ _:{createElement:(tag,props,...children)=>({tag,props,children}),useEffect(){},useState:v=>[v,()=>{}]}})
+const run=s=>vm.runInContext(s,ctx)
+run([part('let arcRun=null','const menuSlot='),part('var Hi=[','var Wi=h5Sandbox'),part('function y(e){let t=e>>>0','function b(e,t,n)'), 'var ee=[];',part('function de(e,t,n,r){let i=n.find','function springTraps'),part('var Ee=[', 'function Oe(e)')].join('\n'))
+test('full deck, fresh boundary, distinct cards and skins',()=>{
+ const count=run('Hi.length')
+ assert.ok(count>=50)
+ const cards=Array.from({length:count},()=>run('Ui().id'))
+ assert.equal(new Set(cards).size,count)
+ assert.notEqual(cards.at(-1),run('Ui().id'))
+ assert.equal(new Set(Array.from({length:30},()=>run('arcCard({}).verdict'))).size,30)
+ assert.equal(run("Ee.filter(s=>s.id.startsWith('rare-')).length"),3)
+})
+test('courses and duels',()=>{
+ for(let i=1;i<=100;i++){
+  const {hazards}=run('k('+i+')')
+  assert.equal(hazards.at(-1).kind,'flag')
+  assert.ok(hazards.some(h=>h.kind==='bait'))
+  assert.ok(hazards.filter(h=>h.kind==='fakeFlag').length>=2)
+ }
+ run('arcRun={day:arcDay(),seed:20600,deaths:4}')
+ assert.equal(run('JSON.stringify(k(1))'),run('JSON.stringify(k(99))'))
+ assert.equal(run('arcDuel[2]'),'3')
+ run('var save={cowardCredits:8}, update=p=>Object.assign(save,p);arcFinish(save,update)')
+ assert.equal(run('save.dailyBest.deaths'),4)
+})
+test('one daily claim on this device',()=>{
+ run('var claim=()=>ArcHub({save,update}).children[1].children[0].children[5]; claim().props.onClick()')
+ assert.equal(run('save.cowardCredits'),11)
+ assert.ok(run('claim().props.disabled'))
+ run('claim().props.onClick()')
+ assert.equal(run('save.cowardCredits'),11)
+})

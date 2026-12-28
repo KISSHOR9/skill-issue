@@ -1,0 +1,16 @@
+.arcHub{position:absolute;inset:0;background:#100f0e;color:#fff6eb;padding:2%;overflow:auto;z-index:42;font:14px/1.35 system-ui;touch-action:pan-y;overscroll-behavior:contain}
+.arcHub header,.arcHub>div{display:flex;gap:12px;justify-content:space-between;align-items:center}
+.arcHub strong{letter-spacing:.12em;color:#ffcf59}
+.arcHub article{flex:1;min-width:0;padding:12px;background:#211e1c;border:1px solid #49423b;border-radius:15px;align-self:stretch;margin-top:8px}
+.arcHub h2{font-size:19px;font-weight:900}
+.arcHub p,.arcHub small,.arcHub output{display:block;margin:5px 0;overflow-wrap:anywhere;user-select:text}
+.arcHub small{color:#d0c3b4;font-size:12px}
+.arcHub button,.arcOpen{border:1px solid #786138;background:#302511;color:#ffda79;border-radius:10px;padding:7px 12px;font-weight:750;min-height:42px;touch-action:manipulation}
+.arcHub article button{width:100%;margin:3px 0}
+.arcHub article button:first-of-type{background:#ffce58;color:#17100a}
+.arcHub button:disabled{opacity:.58}
+@media(prefers-reduced-motion:no-preference){
+.arcHub article,.result-screen>div{animation:arcRise .2s ease-out}
+@keyframes arcRise{from{opacity:0;transform:translateY(7px)}}
+.arcHub button:active,.arcOpen:active,.original-menu button:active{transform:scale(.97)}
+}

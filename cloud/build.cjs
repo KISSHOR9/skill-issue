@@ -41,6 +41,7 @@ patch('const label=cloud.accounts?accountButton(modal,render):()=>{};', 'const l
 patch('earn.hidden=phase!==0;',"modal.querySelector('header button:not([autofocus])')?.toggleAttribute('hidden',phase!==0);earn.hidden=phase!==0;")
 patch('if(phase===1)return pay();','if(phase===1){if(wallet.demo){phase=0;render();return}return pay()}')
 patch("next.textContent='Pay ₹'+price;","next.textContent=wallet.demo?'Back to packs':'Pay ₹'+price;if(wallet.demo)summary.textContent='Demo only · No payment or credits'") 
+require('./arcade.cjs')(patch)
 fs.mkdirSync('dist',{recursive:true})
 fs.writeFileSync('dist/index.html',s)
 fs.writeFileSync('dist/ads.txt','google.com, pub-4930904748985279, DIRECT, f08c47fec0942fa0\n')
