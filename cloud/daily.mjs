@@ -4,7 +4,7 @@ export async function daily(db,path,b,uid,json){
  day TEXT,owner TEXT,alias TEXT,nonce TEXT,started INTEGER,best INTEGER,finished INTEGER,
  PRIMARY KEY(day,owner))`).run()
  if(path==='/api/daily-board'){
-  const {results}=await db.prepare('SELECT alias,best FROM daily_runs WHERE day=? AND best IS NOT NULL ORDER BY best,finished,alias LIMIT 20').bind(day).all()
+  const {results}=await db.prepare('SELECT alias,best,name,avatar FROM daily_runs JOIN players USING(owner) WHERE day=? AND best IS NOT NULL ORDER BY best,finished,alias LIMIT 20').bind(day).all()
   return json({day,results})
  }
  if(day!==b.day)return json({error:'New course available'} ,409)

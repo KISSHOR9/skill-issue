@@ -5,6 +5,7 @@ function patch(a,b){
  s=s.replace(a,()=>b)
 }
 patch('const menuSlot=',fs.readFileSync('client.js','utf8')+'\nconst menuSlot=')
+patch("const menuSlot=",fs.readFileSync("profile.js","utf8")+"\nconst menuSlot=")
 patch('if(h5Sandbox){','if(cloud.ads){')
 patch("document.body.appendChild(h5Badge);","")
 patch("sdk.setAttribute('data-adbreak-test','on');","")
@@ -45,3 +46,4 @@ require('./arcade.cjs')(patch)
 fs.mkdirSync('dist',{recursive:true})
 fs.writeFileSync('dist/index.html',s)
 fs.writeFileSync('dist/ads.txt','google.com, pub-4930904748985279, DIRECT, f08c47fec0942fa0\n')
+fs.cpSync('avatars','dist/avatars',{recursive:true})

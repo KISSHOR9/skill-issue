@@ -13,7 +13,7 @@ function part(a,b){
  return src.slice(i,j)
 }
 const mem=new Map()
-const ctx=vm.createContext({location:{hash:'#duel=2026-12-28.3'},Ur:k=>mem.get(k),Wr:(k,v)=>mem.set(k,v),wallet:null,
+const ctx=vm.createContext({location:{hash:'#duel=2026-12-28.3'},Ur:k=>mem.get(k),Wr:(k,v)=>mem.set(k,v),wallet:null,arcPlayer:null,
  _:{createElement:(tag,props,...children)=>({tag,props,children}),useEffect(){},useState:v=>[v,()=>{}]}})
 const run=s=>vm.runInContext(s,ctx)
 run([part('let arcRun=null','const menuSlot='),part('var Hi=[','var Wi=h5Sandbox'),part('function y(e){let t=e>>>0','function b(e,t,n)'), 'var ee=[];',part('function de(e,t,n,r){let i=n.find','function springTraps'),part('var Ee=[', 'function Oe(e)')].join('\n'))

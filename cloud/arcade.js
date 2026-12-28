@@ -14,6 +14,7 @@ function ArcHub({save,update,close,play}){
  const el=_.createElement,day=arcDay(),best=save.dailyBest?.day===day?save.dailyBest.deaths:null
  const [rows,setRows]=_.useState(null),[msg,tell]=_.useState(''),[busy,wait]=_.useState(false)
  const [mine,mark]=_.useState(null)
+ const [editing,edit]=_.useState(false)
  _.useEffect(()=>{
   let alive=true
   ;(async()=>{
@@ -29,7 +30,8 @@ function ArcHub({save,update,close,play}){
  async function start(){
   if(busy)return
   wait(true)
-  const ticket=wallet?await rpc('daily-start',{day}).catch(()=>null):null
+  const ticket=arcPlayer?.name?await rpc('daily-start',{day}).catch(()=>null):null
+  if(arcPlayer?.name&&!ticket){wait(false);tell('Ranked play unavailable. Check your connection or sign in again.');return}
   if(day!==arcDay()){wait(false);tell('New course! Reopen Daily.');return}
   arcRun={day,seed:Date.parse(day)/86400000,deaths:Number(Ur('si-deaths-'+day))||0,nonce:ticket?.nonce}
   arcPosting=null
@@ -43,9 +45,10 @@ function ArcHub({save,update,close,play}){
   }catch(e){if(e.name!=='AbortError')tell(url)}
  }
  const btn=(label,fn,disabled=false)=>el('button',{onClick:fn,disabled:busy||disabled},label)
+ if(editing)return el(ArcProfile,{done:()=>edit(false)})
  const claimed=save.dailyGift===day,target=Number(arcDuel?.[2])
  return el('section',{className:'arcHub','aria-label':'Daily challenge'},
-  el('header',null,el('strong',null,'DAILY MELTDOWN'),btn('Close ×',close)),
+  el('header',null,el('strong',null,'DAILY MELTDOWN'),btn(arcPlayer?.name||'Profile · Google',()=>edit(true)),btn('Close ×',close)),
   el('div',null,
    el('article',null,el('small',null,day+' · Resets midnight IST'),
     el('h2',null,best===null?'Fewest deaths wins':best+' deaths · personal best'),
@@ -57,8 +60,8 @@ function ArcHub({save,update,close,play}){
     el('small',null,'Clear to share your score. Free credits stay on this device.'),
     el('output',null,msg)),
    el('article',null,el('h2',null,'Global top 20'),
-    el('small',null,wallet?'Ranked · best daily finish counts':'Local play · sign in via Credits → Wallet to rank'),
-    !rows?el('p',null,rows===null?'Loading…':'Board offline'):rows.length?rows.map(({alias,best},i)=>el('p',{key:alias},(i+1)+'. '+alias+(mine===alias?' (you)':'')+' · '+best+' deaths')):el('p',null,'No finishers yet. Take #1.'),
+    el('small',null,arcPlayer?.name?'Ranked · best daily finish counts':'Local play · open Profile to rank'),
+    !rows?el('p',null,rows===null?'Loading…':'Board offline'):rows.length?rows.map(({alias,best,avatar,name},i)=>el('p',{key:alias,className:'arcRow'},el('img',{src:'/avatars/'+avatar+'.webp',alt:''}),(i+1)+'. '+name+(mine===alias?' (you)':'')+' · '+best+' deaths')):el('p',null,'No finishers yet. Take #1.'),
     el('small',null,'Rare skins · 3 / 12 / 30 campaign clears'))))
 }
 function arcDraw(key,list){

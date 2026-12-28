@@ -14,3 +14,10 @@
 @keyframes arcRise{from{opacity:0;transform:translateY(7px)}}
 .arcHub button:active,.arcOpen:active,.original-menu button:active{transform:scale(.97)}
 }
+.arcHub input{border-radius:9px;padding:10px;background:#101010;color:white;width:100%;font:16px system-ui}
+.arcFaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px;margin:8px 0}
+.arcHub .arcFaces button{padding:2px;background:#121212;border:3px solid transparent}
+.arcHub .arcFaces button[aria-pressed=true]{border-color:#ffcf59}
+.arcFaces img{width:100%;aspect-ratio:1;border-radius:7px}
+.arcHub .arcRow{display:flex;align-items:center;gap:7px}
+.arcRow img{width:32px;height:32px;border-radius:50%}

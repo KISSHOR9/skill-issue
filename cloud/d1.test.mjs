@@ -51,11 +51,29 @@ test('D1 wallet sessions, capture, replay and spending',async t=>{
  await login(false)
  assert.deepEqual(await (await send('wallet')).json(),{balance:12,items:['skip:1']})
 })
-test('daily scores are scoped, replay safe and keep the lowest count',async()=>{
+test('daily scores are scoped, replay safe and keep the lowest count',async t=>{
  cookie=''
  const {day}=await (await send('daily-board')).json()
  assert.equal((await send('daily-start',{day})).status,401)
  cookie=(await send('login',{code:'si_'+randomBytes(24).toString('hex'),create:true})).headers.get('set-cookie').split(';')[0]
+ assert.equal((await send('daily-start',{day})).status,401)
+ const challenge=await send('google-nonce')
+ const {nonce}=await challenge.json()
+ cookie=challenge.headers.get('set-cookie').split(';')[0]
+ env.GOOGLE_CLIENT_ID='test-client'
+ const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',hash:'SHA-256',modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['sign','verify'])
+ const key=await crypto.subtle.exportKey('jwk',pair.publicKey)
+ t.mock.method(globalThis,'fetch',async()=>Response.json({keys:[{...key,kid:'fixture'}]}))
+ const enc=x=>Buffer.from(JSON.stringify(x)).toString('base64url')
+ const input=enc({alg:'RS256',kid:'fixture'})+'.'+enc({nonce,aud:env.GOOGLE_CLIENT_ID,iss:'https://accounts.google.com',sub:'private-id',exp:Date.now()/1000+300})
+ const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,Buffer.from(input))
+ assert.equal((await send('google-login',{credential:input+'.AA'})).status,401)
+ const login=await send('google-login',{credential:input+'.'+Buffer.from(sig).toString('base64url')})
+ assert.equal(login.status,200)
+ cookie=login.headers.get('set-cookie').split(';')[0]
+ assert.equal((await send('daily-start',{day})).status,403)
+ assert.equal((await send('profile',{name:'Test',avatar:49})).status,400)
+ assert.equal((await send('profile',{name:'Test',avatar:48})).status,200)
  for(const deaths of [4,8,2]){
   const {nonce}=await (await send('daily-start',{day})).json()
   const finish=d=>send('daily-finish',{day,nonce,deaths:d})
@@ -66,5 +84,5 @@ test('daily scores are scoped, replay safe and keep the lowest count',async()=>{
   assert.equal((await finish(deaths)).status,409)
  }
  const {results}=await (await send('daily-board')).json()
- assert.deepEqual(results,[{alias:results[0].alias,best:2}])
+ assert.deepEqual(results,[{alias:results[0].alias,best:2,name:'Test',avatar:48}])
 })
