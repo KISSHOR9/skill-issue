@@ -85,6 +85,23 @@ test('daily scores are scoped, replay safe and keep the lowest count',async t=>{
  }
  const {results}=await (await send('daily-board')).json()
  assert.deepEqual(results,[{alias:results[0].alias,best:2,name:'Test',avatar:64}])
+ // Exercise the actual signed Google login with a synthetic owner policy.
+ const {player}=await import('./profile.mjs')
+ const {digest}=await import('./d1.mjs')
+ async function checkRole(email,verified,expected){
+  const challenge=await send('google-nonce')
+  const {nonce}=await challenge.json()
+  const body=enc({alg:'RS256',kid:'fixture'})+'.'+enc({nonce,aud:env.GOOGLE_CLIENT_ID,iss:'https://accounts.google.com',sub:'role-fixture',email,email_verified:verified,exp:Date.now()/1000+300})
+  const signature=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,Buffer.from(body))
+  const request=new Request(origin,{headers:{cookie:challenge.headers.get('set-cookie').split(';')[0]}})
+  const login=await player(DB,'/api/google-login',{credential:body+'.'+Buffer.from(signature).toString('base64url')},request,env.GOOGLE_CLIENT_ID,(data,status,headers)=>Response.json(data,{status,headers}),await digest('owner@example.org'))
+  cookie=login.headers.get('set-cookie').split(';')[0]
+  assert.equal((await (await send('me')).json()).player.admin,expected)
+ }
+ await checkRole('owner@example.org',false,false)
+ await checkRole('OWNER@example.org',true,true)
+ await checkRole('other@example.org',true,false)
+
 })
 test('Vercel origin reaches the Worker but unknown origins cannot post',async()=>{
  const route='google-nonce'

@@ -36,5 +36,5 @@ el('send').onclick=async()=>{
  el('send').disabled=true
  try{show(await call('admin-grant',{uid:selected.uid,item,receipt}));tell('Delivered. Player can reload the game.')}catch(e){tell(e.message)}finally{el('send').disabled=false}
 }
-call('me').then(({player})=>{el('tools').hidden=!player?.admin;tell(player?.admin?'Manual verification only.':'Owner only. Sign in through the game profile.')}).catch(()=>tell('Account service unavailable.'))
+call('me').then(({player})=>{el('tools').hidden=!player?.admin;tell(player?.admin?'Manual verification only.':'Owner only. Open Game → Profile, sign out, then sign in again with the owner Google account.')}).catch(()=>tell('Account service unavailable.'))
 </script></html>

@@ -1,3 +1,4 @@
+const ownerEmailHash='41c76a1b270ba33dc6f8d9f11c986cbdcb4641679f07c689a59919f450ec9134'
 import {player} from './profile.mjs'
 import {daily} from './daily.mjs'
 import {init,readWallet,spend,digest} from './d1.mjs'
@@ -17,7 +18,7 @@ export default {async fetch(req,e){
  const accounts=!!db
  const configured=accounts&&e.RAZORPAY_KEY_ID?.startsWith('rzp_live_')&&!!e.RAZORPAY_KEY_SECRET&&!!e.RAZORPAY_WEBHOOK_SECRET
  const payments=configured&&e.PAYMENTS==='live'
- if(path==='/api/config')return json({accounts,league:accounts?1:undefined,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
+ if(path==='/api/config')return json({accounts,league:accounts?2:undefined,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
  if(!accounts)return json({error:'Wallet unavailable'},503)
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return invalid()
  const hook=path==='/api/webhook'
@@ -50,7 +51,7 @@ export default {async fetch(req,e){
    return cookie(session,2592000)
   }
   if(['league','run-start','run-end','admin-find','admin-grant','google-nonce','google-login','profile','me','signout','daily-start','daily-finish','daily-board'].includes(path.slice(5))){
-   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json,e.ADMIN_EMAIL_HASH)
+   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json,ownerEmailHash)
    if(path==='/api/daily-board')return await daily(db,path,b,null,json)
    if(typeof result!=='string')return result
    return await daily(db,path,b,result,json)
