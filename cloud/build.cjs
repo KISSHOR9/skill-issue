@@ -44,6 +44,7 @@ patch('if(phase===1)return pay();','if(phase===1){if(wallet.demo){phase=0;render
 patch("next.textContent='Pay ₹'+price;","next.textContent=wallet.demo?'Back to packs':'Pay ₹'+price;if(wallet.demo)summary.textContent='Demo only · No payment or credits'") 
 require('./arcade.cjs')(patch)
 require('./sunset.cjs')(patch)
+require('./campaign.cjs')(patch,s)
 if(process.env.VERCEL==="1")s=s.replaceAll("fetch('/api/","fetch('/game-api/")
 fs.mkdirSync('dist',{recursive:true})
 fs.writeFileSync('dist/index.html',s)

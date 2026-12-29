@@ -67,3 +67,34 @@ test('all campaigns clear with timed full jumps, without skips or shields',()=>{
   assert.ok(sim.won,'Level '+level+' '+sim.stats.deathCause+' at '+sim.player.x)
  }
 })
+test('100 different hazard orders, unique names and no missing IDs',()=>{
+ run('arcRun=null')
+ const courses=Array.from({length:100},(_,i)=>ctx.k(i+1))
+ assert.equal(new Set(courses.map(c=>c.name)).size,100)
+ assert.equal(new Set(courses.map(c=>c.hazards.map(h=>h.kind).join(','))).size,100)
+ courses.forEach((course,i)=>assert.equal(course.id,i+1))
+})
+test('campaign collection ignores repeats, preserves older purchases and excludes skips',()=>{
+ let save=ctx.campaignReward({unlocked:4,totalClears:5,skipped:[2],owned:['bean']})
+ assert.deepEqual([...save.campaignWins],[1,3])
+ assert.deepEqual([...save.owned],['bean','quest-2'])
+ save=ctx.campaignReward(save,3)
+ assert.equal(save.campaignWins.length,2)
+ for(let i=1;i<=100;i++)save=ctx.campaignReward(save,i)
+ assert.equal(save.owned.length,51)
+ assert.equal(run('Ee.filter(s=>s.prism).length'),5)
+ assert.equal(run('new Set(Ee.map(s=>s.id)).size===Ee.length'),true)
+})
+test('random secrets collect once on jump and never appear in daily runs',()=>{
+ run('arcRun=null')
+ const level=ctx.k(1)
+ assert.equal(ctx.pickSecret(level,()=>.9),null)
+ const secret=ctx.pickSecret(level,()=>0)
+ const sim={secret,player:{x:secret.x-15,y:80,w:30},time:1}
+ const canvas={save(){},restore(){},fillRect(){},fillText(){}}
+ for(let i=0;i<2;i++)ctx.drawSecret(canvas,sim,x=>x,y=>y)
+ assert.equal(ctx.secretCount(),1)
+ run('arcRun={seed:1}')
+ assert.equal(ctx.pickSecret(level,()=>0),null)
+ run('arcRun=null')
+})

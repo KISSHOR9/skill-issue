@@ -1,0 +1,110 @@
+# r row, p pit, s saw, m moving spike, d slide, c ceiling, g ghost, f false flag. Uppercase adds a long beat. ? pauses for quiz.
+First Betrayal|dfcrP?mgsdrfCpgsdrffr
+Slip Lane|ddRcd?drFpddcrdsPfdgd
+Head Check|crcPcr?cscdFgcrcmfcrd
+Trap Door|rpPrpf?cpprDppfsgpcpf
+Late Invite|grgDgf?cgpgsmgRfggdcp
+Broken Escalator|mmcrMm?fpdmmgcfMsmrdp
+Buzz Cut|ssrsCsf?dpscsGssfmspgf
+Three Strikes|rrrcRrr?fpprrrMfggrrrc
+Mixed Signals|fcdFcgd?cfrcdGfcpdfcsr
+Gatekeeper|dfcpGmd?srfcddPgscf?mrrgfff
+# Split floors
+Sinkhole|ppcppF?prppcpgPsffppcr
+No Refund|dpdpd?fcpgdpdpFmcddpfg
+Island Hop|prPspM?pcpgPfpdpcfpprm
+Thin Ice|pgpgpc?fppggDcppgpfgdf
+Trap Tax|pmmPcmp?fpmscpmPgfmmpc
+Down Payment|pppRsc?ppFpsprcpppfrgs
+Shallow Grave|cpcprpc?pfmcpcpsPfcpgd
+Fault Line|sppDpps?ppfrpprPfgppsd
+Land Lease|fpfpCp?ffprpdpsmpPfgdp
+Bottomless|ppcppgPf?dppMppscp?pfpGppffp
+# Moving targets
+Side Swipe|dddcRd?dgfdmdcddPsfdrdg
+Pendulum|mSmcmS?mpfmsmcmGmfmsmrd
+U Turn|drgcDpd?fcmdrgrdmcfdpgd
+Rolling Start|ssDssm?scdsfsdsGsdmsfsd
+Spring Fever|mmpmMmc?mfmdmgmmPmfmsmr
+Late Brake|rdDrdc?rdFddgddfrCddspr
+Cross Traffic|msdDsm?fcmsddsmPfgmsdds
+Fast Lane|gdddCgd?ddfgrdddGfsdddp
+Stagger|mRmDms?mCmfmpmGmrfmdmsp
+Rush Hour|dsmmDsf?dcmsddmsF?gmdssmffdm
+# Ghost timing
+Blink|ggcggP?ggfdggcrggFpsggm
+Afterimage|rgdrgd?fgdcrgdrgdfGgdrp
+Sneak Peak|cgggcG?fcggscggmcFgggpd
+Double Take|ggrGgr?ggpggfcggDggfsgm
+Memory Leak|gprmgp?rfmgprmcgprmfgpd
+Quiet Part|GgGcgG?fgGmpgGcgGfdrggr
+Crowded House|sggmgg?dggfcsggmgGdggfs
+Wrong Shadow|fgfgGd?crfgfgpcdfgGfggs
+Ghost Train|dgggpg?ggmfsgggcgGgfggd
+Blackout|ggcpggfm?ggsggdpGg?cfggmggfff
+# Razor trails
+Saw Choir|sssCss?sfssprssscsmfssdg
+Sharp Turn|sdsdCs?dfsdsmgsdsdfpssdm
+Tick Tock|sMsMsM?scsFsmSmSmscfsmsp
+Broken Record|srspSr?spfsrspcSrspfsrsg
+Saw Sandwich|sgsrsps?msfdsCsrspsmsfgs
+Shredder|ssssCps?sssfmgssssDfrssd
+Blue Steel|csCsps?csfsCsdscsPscsfmd
+Wheel Deal|ssggSs?ddssFmmssggssFdds
+Safety First|fsfsfsc?sdspfsfsfscGssmr
+Halfway Hell|smssgsf?sdsspsscss?mssfsdssfff
+# Low clearances
+Duck Season|crcdcgcm?cfcscrcpcgcmcfcd
+Air Denied|ccrpcCdp?ccrfccspccgfccmd
+Roof Garden|cpccmrc?cpgfcpcdmrccpgfc
+Stay Grounded|cccrcccd?cccfcccgcccmcccf
+False Ceiling|fcfcgfc?pcfcrfcfdgccscmf
+Long Hall|ccccSccc?cdFccccMccccgfcr
+Pressure Plate|pcdpcdc?pfcdpcdpcGcpfcdm
+No Flight|cmcsccm?csccfcmdsccmgscf
+Sky Trap|cgccgmc?cgfcgdcgcscgcpfcd
+Lockdown|ccrdccgf?ccmpccsdcc?fgccpmccffcc
+# Flag games
+Finish Later|ffDffpc?fdrffmfgcffsffpg
+Red Carpet|rfrfrfc?frfrfpfmfrfrfcfg
+Pole Position|fdgfmdf?sgfpcfmdfgsfdfmg
+Flag Factory|fffCfff?dfffmfffgfffpsffs
+Almost There|rpmgdscr?pdmsgcfdfmfgffff
+Bad Advice|fcfgfcfp?fcfmfcfdfcfsfcfr
+Double Bluff|ffppffgg?ffddffmmffccffss
+Wrong Address|gsfDfsgr?pfcpfrmfpgfdffcs
+Trust Issues|fGpfDmf?cgsffpsfmffdgfgcf
+Red Wedding|ffpcfffm?ffgsfffddff?csffmgffffff
+# Rhythm changes
+Heartbeat|rRrdDdf?gGgmMmpPpsSscCffr
+Offbeat|DpRdmGsf?msPdcRggfDpsMscfd
+Swing Shift|mSdmSdp?mSdfcmSdmSdgmSdfp
+Long Weekend|PPcdrgg?ffMMssdcggDDrrfpc
+Syncopation|drrDrrgd?rrFrrmrrSrrprrfr
+Echo Chamber|gscdPGsc?dPfgscdPgscdPffsg
+Bass Drop|ccccPmmm?mFssssGddddRggggf
+Beat Skip|srdCsmgp?frdCsgpfrdCsfmgpd
+Tempo Theft|MdpSdpg?CdpFdpRdpGdpMdpfd
+Encore|rRdDgGmM?cCsSpPfFdc?gmrspffdgff
+# Endurance
+Triple Threat|dddgGgmmm?fffsssprrrcccpppff
+Needle Park|rrsrrdrrg?rrfrrmrrprrcrrsrrf
+Mirage|gfgcpggsd?fgcmgpgfgcsdgpgffm
+Cold Feet|ppddmmgg?ccffssrrggmmddppff
+Upstream|mpdgscrf?rcsgdpmmpdgscrffpm
+Night Watch|cssgcpmmd?cffgcssgcpmmfcddgs
+Aftershock|mdprmdpg?mdpfmdpsmdpcmmdpff
+Tightrope|pspscgsg?cpspfspscgsgcpspffs
+Last Call|fdmgfscpr?fgdpfmcsrfgsfpdffgs
+Overtime|dpcgsfmrr?ppmgdscffgg?ddmmspsfffg
+# Finals
+Return Ticket|dfcrpmgsdr?fcpgsdrffrggppffsm
+All In|ffffpppp?ddddggggmmmmssssffff
+Muscle Memory|mgprdcfs?mgprdcfsmgprdcfggffr
+Odd One Out|rrrcrrrgr?rrfrrrdrrrsrrrmrrrf
+Whiplash|dmcspgfdmc?spgfdmcspgfddmmffgg
+Black Ice|gpggpcgpd?pgfggpcgpmgpfggppff
+Last Laugh|sgdmpcfrs?gdmpcfrsgdmpcfrffff
+False Summit|ffcrmsfdg?ppfsgcmffrdgmspfggff
+One More|rpdmgscfg?sdmpcrfgdpmcsfrffgff
+Final Verdict|dfcpmgsrcf?ggppddmmss?crfgmpsdffffff
