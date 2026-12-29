@@ -126,3 +126,41 @@ test('actual equip callback respects ownership even with the local pause flag',(
  assert.equal(equip('bean'),'bean')
  assert.equal(equip('studio-9'),'bean')
 })
+test('stance is anchored, airborne feet tuck and stronger impacts compress more',()=>{
+ for(const side of [0,1]){
+  const start=68*side
+  for(const d of [0,5,13,21]){
+   const foot=ctx.footTarget(start+d,side,true,0)
+   assert.equal(d+foot.x,11)
+   assert.equal(foot.y,-2)
+  }
+ }
+ assert.ok(ctx.footTarget(0,1,false,500).y<ctx.footTarget(0,1,false,-500).y)
+ const sim={player:{x:170}},soft={player:{x:170}}
+ ctx.followLanding(sim,1/60,-850,true)
+ ctx.followLanding(soft,1/60,-100,true)
+ assert.ok(sim.rig.drop>soft.rig.drop)
+ for(let i=0;i<30;i++)ctx.followLanding(sim,1/60,0,false)
+ assert.ok(Math.abs(sim.rig.drop)<.01)
+})
+test('ten distinct scenery bands and valid atlas bounds for all levels',()=>{
+ ctx.Image=class {naturalWidth=1672;naturalHeight=941}
+ run(part('const landscapes=[','function SunsetHome'))
+ const samples=[]
+ const canvas=new Proxy({drawImage:(image,x,y,w,h)=>{assert.ok(x>=0&&y>=0&&x+w<=image.naturalWidth&&y+h<=image.naturalHeight);samples.push([x,y])}},{get:(obj,k)=>obj[k]||(()=>{})})
+ for(let id=1;id<=100;id++){
+  assert.equal(run('zoneFor('+id+')'),Math.floor((id-1)/10))
+  ctx.sunsetPaint(canvas,1536,691,{time:1,level:{id},player:{x:1200}})
+  ctx.sunsetFloor(canvas,860,1000,id)
+ }
+ assert.equal(new Set(samples.map(String)).size,10)
+})
+test('runner renders every skin during run, ascent and descent',()=>{
+ run(part('var Me={time:0','var ze=o(')+part('const suits=[','function Ue('))
+ const canvas=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(obj,k)=>obj[k]||(()=>{})})
+ ctx.arcPlayer={items:ctx.Ee.map(s=>s.id)}
+ for(const skin of ctx.Ee)for(const vy of [0,600,-600]){
+  ctx.paintRunner(canvas,{time:1,player:{x:180,y:vy?50:0,vx:580,vy,grounded:!vy}},skin,180,200)
+ }
+ ctx.arcPlayer=null
+})

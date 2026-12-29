@@ -12,6 +12,6 @@ module.exports=patch=>{
 
 
  patch('We(e,_,300,y,n.time,m,h,l)','void 0')
- patch('e.fillStyle=f,e.fillRect(-20,300,_+40,200),e.fillStyle=d,e.fillRect(-20,300,_+40,3)','sunsetFloor(e,_,y)')
+ patch('e.fillStyle=f,e.fillRect(-20,300,_+40,200),e.fillStyle=d,e.fillRect(-20,300,_+40,3)','sunsetFloor(e,_,y,n.level.id)')
  patch('e.fillRect(r+4,T(0,64),3,64),e.fillStyle=l','e.fillRect(r+4,T(0,64),3,64),e.fillStyle="#ff4269"')
 }
