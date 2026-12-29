@@ -25,7 +25,7 @@ function sunsetPaint(ctx,width,height,sim){
  const pan=.5-.5*Math.cos(sim.player.x*.00032)
  ctx.drawImage(img,col*cellW+4+(cellW-8-sw)*pan,row*cellH+(cellH-sh)*.5,sw,sh,0,0,width,height)
  ctx.save()
- ctx.fillStyle='#e8f5ff26';ctx.fillRect(0,0,width,height)
+ ctx.fillStyle='#09091069';ctx.fillRect(0,0,width,height)
  ctx.scale(width/800,height/420)
  ctx.fillStyle=landscapes[zone][1];ctx.globalAlpha=.75
  for(let i=0;i<23;i++){
@@ -56,8 +56,8 @@ function sunsetFloor(ctx,width,scroll,id){
  }
  ctx.restore()
 }
-function SunsetHome({save,level,onStart,onToggleMute,onOpenSelect,onOpenStats,onOpenCast,open}){
- const el=_.createElement
+function SunsetHome(props){
+ const {open}=props
  _.useEffect(()=>{
   let live=true
   async function refresh(){
@@ -72,18 +72,7 @@ function SunsetHome({save,level,onStart,onToggleMute,onOpenSelect,onOpenStats,on
   window.addEventListener('focus',refresh)
   return ()=>{live=false;window.removeEventListener('focus',refresh)}
  },[])
- const button=(label,action,props={})=>el('button',{type:'button',onClick:action,...props},label)
- return el('main',{className:'sunHome'},
-  el('header',null,button('My record',onOpenStats),
-   el('div',null,button(el('img',{src:'/avatars/'+(arcPlayer?.avatar||49)+'.webp',alt:''}),()=>open('profile'),{className:'sunProfile','aria-label':'Profile'}),
-   button(save.mute?'🔇':'🔊',onToggleMute,{'aria-label':save.mute?'Unmute':'Mute'}))),
-  el('div',{className:'sunStage'},
-   el('h1',{className:'sunLogo'},'SKILL',el('br'),'ISSUE'),
-   button(save.totalDeaths||level>1?'CONTINUE':'PLAY',()=>h5Placement('start',onStart),{className:'sunPlay','data-autofocus':true}),
-   el('div',{className:'sunStats'},save.totalDeaths+(save.totalDeaths===1?' death':' deaths')+'   |   ',el('b',null,'LV '+String(level).padStart(3,'0')))),
-  el('nav',null,button('📅 Daily',()=>open('daily')),button('🚩 Levels',onOpenSelect),
-   button('👕 Skins',onOpenCast,{'data-open-cast':true}),button('🏆 Rankings',()=>open('rank')),
-   button('🪙 Credits',()=>openCredits(save.cowardCredits),{className:'cc-open'})))
+ return _.createElement(Kr,{...props,arcOpen:()=>open('daily'),rank:()=>open('rank'),profile:()=>open('profile')})
 }
 let leagueQueue=Promise.resolve(),leagueNotice=''
 function trackRun(event,level){
