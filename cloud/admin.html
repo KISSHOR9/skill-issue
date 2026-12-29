@@ -4,7 +4,7 @@
 main{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}article{background:white;padding:16px;border-radius:18px;min-width:0}button,input,select{border:1px solid #ccd6e3;padding:10px;font:inherit;border-radius:10px;margin:5px 0;max-width:100%}input,select{width:100%}button{background:#111;color:white;cursor:pointer;border:none;margin-right:4px}button:disabled{opacity:.5}#users{max-height:36vh;overflow:auto}#users button{width:100%;text-align:left;background:#edf3fb;color:#182539}#users button.active{background:#111;color:white}output{position:sticky;top:0;display:block;background:#eff5ff;padding:10px 0;z-index:1}#picks{max-height:180px;overflow:auto;display:grid;grid-template-columns:1fr 1fr}#picks input{width:auto}#picks label{padding:4px}#remove{background:#a42b39}h2{margin:0 0 12px}[hidden]{display:none}@media(max-width:740px){main{grid-template-columns:1fr}}
 </style><a href="/">← Game</a><h1>Skill Issue / Admin</h1><output id="msg">Checking access…</output>
 <main hidden id="panel"><article><h2 id="count">Players</h2><input id="search" placeholder="Search nickname or UID"><div id="users"></div>
-<section hidden id="actions"><h3 id="who"></h3><select id="skin"></select><button id="give">Deliver skin</button><input type="number" id="amount" min="1" placeholder="Account credits"><button id="credit">Add credits</button><button id="ban"></button><button id="remove">Delete profile</button></section></article>
+<section hidden id="actions"><h3 id="who"></h3><select id="skin"></select><button id="give">Deliver skin</button><input type="number" id="amount" min="1" placeholder="Account credits"><button id="credit">Add credits</button><output id="receipt" style="display:block;padding:8px" role="status"></output><button id="ban"></button><button id="remove">Delete profile</button></section></article>
 <article><button id="connect">Connect Telegram</button><h2>Special airdrop</h2><label>Offer name<input id="title" maxlength="32"></label><label>Telegram Stars<input type="number" id="price" min="1"></label><label>Credits<input type="number" id="reward" value="0"></label><div id="picks"></div><button id="publish">Publish airdrop</button><p id="status"></p><div id="offers"></div></article></main>
 <script>
 const catalog=CATALOG,$=id=>document.getElementById(id),tell=t=>$('msg').textContent=t
@@ -27,10 +27,10 @@ function render(){
   const row=document.createElement('button')
   row.textContent=(u.name||'Unnamed')+' · '+u.uid+' · '+u.credits+' cr · '+u.clears+' clears'+(u.banned?' · Banned':'')
   row.className=u.uid===selected?.uid?'active':''
-  row.onclick=()=>{selected=u;render()};$('users').append(row)
+  row.onclick=()=>{resetGrant();selected=u;render()};$('users').append(row)
  }
  $('actions').hidden=!selected
- if(selected){$('who').textContent=(selected.name||'Unnamed')+' · '+selected.uid;$('ban').textContent=selected.banned?'Unban':'Ban'}
+ if(selected){$('who').textContent=(selected.name||'Unnamed')+' · '+selected.uid+' · '+selected.credits+' credits';$('ban').textContent=selected.banned?'Unban':'Ban'}
 }
 async function load(){
  let data=await api('list'),batch=data.users
@@ -57,7 +57,37 @@ async function act(action,data,label){
 }
 $('search').oninput=render
 $('give').onclick=()=>act('grant',{uid:selected.uid,item:$('skin').value},'Send '+catalog[$('skin').value].name+' to '+selected.uid+'?')
-$('credit').onclick=()=>act('credit',{uid:selected.uid,amount:+$('amount').value,request:crypto.randomUUID()},'Add '+$('amount').value+' credits to '+selected.uid+'?')
+let pending
+function resetGrant(){
+ pending=null
+ $('receipt').textContent=''
+ $('credit').textContent='Add credits'
+}
+$('amount').oninput=resetGrant
+$('credit').onclick=async()=>{
+ if(busy||!selected)return
+ const amount=Number($('amount').value),uid=selected.uid
+ const show=text=>$('receipt').textContent=text
+ if(!Number.isInteger(amount)||amount<1||amount>100000)return show('Enter 1 to 100,000 whole credits.')
+ if(!pending||pending.uid!==uid||pending.amount!==amount){
+  pending={uid,amount,request:crypto.randomUUID()}
+  $('credit').textContent='Confirm +'+amount
+  return show('Send '+amount+' credits to UID '+uid+'?')
+ }
+ busy=true
+ $('credit').disabled=true
+ show('Saving…')
+ try{
+  const result=await api('credit',pending)
+  if(result.uid!==uid||!Number.isInteger(result.credits))throw Error('Balance unavailable. Refresh before retrying.')
+  resetGrant()
+  $('amount').value=''
+  users.find(u=>u.uid===uid).credits=result.credits
+  render()
+  show((result.added?'Added':'Already applied')+' · UID '+uid+' now has '+result.credits+' credits.')
+ }catch(e){show(e.message+' · Retry with the same amount.')}
+ finally{busy=false;$('credit').disabled=false}
+}
 $('ban').onclick=()=>act(selected.banned?'unban':'ban',{uid:selected.uid},$('ban').textContent+' '+selected.uid+'?')
 $('remove').onclick=()=>{const uid=selected.uid;if(prompt('Permanently delete profile, scores and account items. Type UID '+uid)===String(uid))act('delete',{uid,confirm:String(uid)},'Permanently delete '+uid+'?')}
 $('publish').onclick=()=>act('drop',{name:$('title').value,price:+$('price').value,credits:+$('reward').value,items:Array.from(document.querySelectorAll('#picks :checked'),c=>c.value)},'Publish this offer?')

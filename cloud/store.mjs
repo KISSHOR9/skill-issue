@@ -41,7 +41,14 @@ export async function store(db,path,b,u,json,ready){
     if(!r.meta.changes)return fail('Already delivered',409)
    }else if(path==='admin-credit'){
     if(!amount(b.amount)||typeof b.request!=='string'||!/^[a-f0-9-]{36}$/.test(b.request))return fail('Check amount')
-    await q('INSERT OR IGNORE INTO ledger(ref,owner,delta) VALUES(?,?,?)','grant:'+b.request,id,b.amount).run()
+    const key='grant:'+b.request
+    const [insert,entry,total]=await db.batch([
+     q('INSERT OR IGNORE INTO ledger(ref,owner,delta) VALUES(?,?,?)',key,id,b.amount),
+     q('SELECT delta FROM ledger WHERE ref=? AND owner=?',key,id),
+     q(balance,id)
+    ])
+    if(entry.results[0]?.delta!==b.amount)return fail('Grant request conflict',409)
+    return json({ok:true,uid:b.uid,credits:total.results[0].credits,added:!!insert.meta.changes})
    }else{
     if(id===u.owner||t.admin_session)return fail('Owner protected',403)
     if(path==='admin-ban')await q('INSERT OR IGNORE INTO bans VALUES(?)',id).run()

@@ -12,6 +12,15 @@ export async function telegram(db,e,b,json){
  const cmd=m?.text?.match(/^\/(start|accept) ([a-f0-9-]{36})$/)
  const id=(p||c)?.invoice_payload||cmd?.[2]
  if(!id){
+  if(m?.text==='/orders'){
+   const orders=await db.prepare('SELECT id FROM tickets WHERE buyer=? AND charge IS NOT NULL AND claim IS NULL ORDER BY rowid DESC LIMIT 10').bind(buyer).all()
+   await send(orders.results.map(x=>'https://t.me/skillissuegamebot?start='+x.id).join('\n')||'No unclaimed payments. Open Skill Issue → Drops to start.')
+   return ok()
+  }
+  if(m?.text==='/start'||m?.text==='/help'){
+   await call('sendMessage',{chat_id:buyer,text:'Skill Issue • Sign in, open Drops and select an offer. Check your UID before paying in Stars. Paste the paid code into Drops → Redeem.\n/orders — Recover paid codes\n/paysupport — Payment help',reply_markup:{inline_keyboard:[[{text:'Open Skill Issue',url:'https://skillissue-rage.vercel.app/'}]]}})
+   return ok()
+  }
   if(m?.text?.startsWith('/'))await send('Open Skill Issue → Drops. Digital items are linked to your UID. Duplicate skins do not stack. Support and refunds: '+e.BOT_SUPPORT)
   return ok()
  }

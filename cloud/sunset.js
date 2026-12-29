@@ -58,6 +58,20 @@ function sunsetFloor(ctx,width,scroll,id){
 }
 function SunsetHome({save,level,onStart,onToggleMute,onOpenSelect,onOpenStats,onOpenCast,open}){
  const el=_.createElement
+ _.useEffect(()=>{
+  let live=true
+  async function refresh(){
+   if(!arcPlayer)return
+   const current=arcPlayer
+   try{
+    const {player}=await rpc('me')
+    if(live&&current===arcPlayer)arcPlayer=player
+   }catch{}
+  }
+  refresh()
+  window.addEventListener('focus',refresh)
+  return ()=>{live=false;window.removeEventListener('focus',refresh)}
+ },[])
  const button=(label,action,props={})=>el('button',{type:'button',onClick:action,...props},label)
  return el('main',{className:'sunHome'},
   el('header',null,button('My record',onOpenStats),

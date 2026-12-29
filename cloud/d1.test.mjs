@@ -10,8 +10,8 @@ const DB={prepare(q){
   const stmt=sql.prepare(q)
   return /\?1/.test(q)?stmt[method](Object.fromEntries(args.map((v,i)=>['?'+(i+1),v]))):stmt[method](...args)
  }
- return {bind(...v){args=v;return this},async run(){return {meta:execute('run')}},async all(){return {results:execute('all')}},async first(){return execute('get')}}
-},batch:xs=>Promise.all(xs.map(x=>x.run()))}
+ return {isRead:/^SELECT/i.test(q),bind(...v){args=v;return this},async run(){return {meta:execute('run')}},async all(){return {results:execute('all')}},async first(){return execute('get')}}
+},batch:xs=>Promise.all(xs.map(x=>x.isRead?x.all():x.run()))}
 const env={DB,RAZORPAY_KEY_ID:'rzp_live_mock',RAZORPAY_KEY_SECRET:crypto.randomUUID(),RAZORPAY_WEBHOOK_SECRET:crypto.randomUUID(),PAYMENTS:'live'}
 const origin='https://example.org'
 let cookie=''
@@ -155,7 +155,8 @@ test('admin controls, shop and single-use Telegram delivery',async t=>{
  assert.equal((await send('admin-list')).status,403)
  as(3)
  const credit={uid,amount:2000,request:crypto.randomUUID()}
- for(let i=0;i<2;i++)assert.equal((await send('admin-credit',credit)).status,200)
+ for(let i=0;i<2;i++)assert.deepEqual(await (await send('admin-credit',credit)).json(),{ok:true,uid,credits:2000,added:i===0})
+ assert.equal((await send('admin-credit',{...credit,amount:99})).status,409)
  assert.equal((await send('admin-ban',{uid})).status,200)
  assert.ok((await (await send('admin-list')).json()).users.find(x=>x.uid===uid).banned)
  assert.equal((await send('admin-unban',{uid})).status,200)
@@ -181,6 +182,8 @@ test('admin controls, shop and single-use Telegram delivery',async t=>{
  assert.equal((await tg({message:{chat,from,successful_payment:{...pay,total_amount:1}}})).status,409)
  for(let i=0;i<2;i++)await tg({message:{chat,from,successful_payment:pay}})
  const code=calls.at(-1).text.split('\n').pop()
+ await tg({message:{chat,from,text:'/orders'}})
+ assert.ok(calls.at(-1).text.includes(key))
  as(1)
  assert.equal((await send('redeem',{code})).status,409)
  as(2)

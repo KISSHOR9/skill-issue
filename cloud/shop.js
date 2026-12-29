@@ -1,4 +1,5 @@
 async function openDrops(local){
+ try{arcPlayer=(await rpc('me')).player}catch{}
  const box=document.createElement('dialog')
  box.className='dropShop'
  box.innerHTML='<header><strong>Airdrops</strong><button>Close</button></header><p></p><form><input placeholder="Paste your one-time code" required maxlength="140"><button>Redeem</button></form><output></output><section></section><button class="legacy">Device credits & wallet</button>'

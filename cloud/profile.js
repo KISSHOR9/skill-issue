@@ -38,7 +38,7 @@ function ArcProfile({done}){
   el('header',null,el('strong',null,'PLAYER PROFILE'),user?.admin&&act('Admin',()=>location.assign('/admin.html')),act('Back',done)),
   el('p',null,'Campaign rankings use your nickname and avatar.'),
   user?el('article',null,
-   user.uid&&el('strong',null,'UID '+user.uid),
+   user.uid&&el('strong',null,'UID '+user.uid+' · '+(user.credits||0)+' account credits'),
    el('input',{placeholder:'Nickname',value:name,maxLength:16,onChange:e=>rename(e.target.value)}),
    act('Save profile',save),act('Sign out',async()=>{try{await rpc('signout');arcPlayer=null;done()}catch(e){tell(e.message)}}),
    el('output',null,msg),
