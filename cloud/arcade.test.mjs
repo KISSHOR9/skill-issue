@@ -165,3 +165,16 @@ test('runner renders every skin during run, ascent and descent',()=>{
  }
  ctx.arcPlayer=null
 })
+test('owner level picker has all 100 levels without mutating earned progress',()=>{
+ const access=vm.createContext({arcPlayer:null,save:{unlocked:14,best:14}})
+ vm.runInContext(part('function levelAccess(save)','function SunsetHome'),access)
+ for(const [player,limit] of [[null,14],[{admin:false},14],[{admin:true},100],[null,14]]){
+  access.arcPlayer=player
+  assert.equal(access.levelAccess(access.save).unlocked,limit)
+  assert.equal(access.save.unlocked,14)
+  assert.equal(access.save.best,14)
+ }
+ assert.ok(src.includes('Mr,{save:levelAccess(e)'))
+ assert.ok(src.includes("if(practice||arcRun||!arcPlayer?.uid"))
+ assert.ok(src.includes('if(practice){l({...victory'))
+})

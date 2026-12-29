@@ -1,5 +1,10 @@
+let practice=false
+function levelAccess(save){
+ return arcPlayer?.admin===true?{...save,unlocked:100}:save
+}
 function SunsetHome(props){
  const {open}=props
+ const [,refreshView]=_.useReducer(x=>x+1,0)
  _.useEffect(()=>{
   let live=true
   async function refresh(){
@@ -7,18 +12,18 @@ function SunsetHome(props){
    const current=arcPlayer
    try{
     const {player}=await rpc('me')
-    if(live&&current===arcPlayer)arcPlayer=player
+    if(live&&current===arcPlayer){arcPlayer=player;refreshView()}
    }catch{}
   }
   refresh()
   window.addEventListener('focus',refresh)
   return ()=>{live=false;window.removeEventListener('focus',refresh)}
  },[])
- return _.createElement(Kr,{...props,arcOpen:()=>open('daily'),rank:()=>open('rank'),profile:()=>open('profile')})
+ return _.createElement(Kr,{...props,save:levelAccess(props.save),level:Math.min(props.level,levelAccess(props.save).unlocked),onStart:()=>props.onStart(Math.min(props.level,levelAccess(props.save).unlocked)),arcOpen:()=>open('daily'),rank:()=>open('rank'),profile:()=>open('profile')})
 }
 let leagueQueue=Promise.resolve(),leagueNotice=''
 function trackRun(event,level){
- if(arcRun||!arcPlayer?.uid||!arcPlayer.name)return
+ if(practice||arcRun||!arcPlayer?.uid||!arcPlayer.name)return
  const uid=arcPlayer.uid
  leagueQueue=leagueQueue.then(async ticket=>{
   if(uid!==arcPlayer?.uid)return

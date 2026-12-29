@@ -89,8 +89,6 @@
 .game-shell .standing.mine{background:#351920}
 .game-shell .standing:first-child{color:#ccc}
 .game-shell button:not(.cc-open):not([data-autofocus]){color:#f4efe8!important}
-.recordLinks{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.recordLinks button{padding:9px 12px;border-radius:6px;font-size:14px}
 .game-shell .original-menu>header{align-items:flex-start}
 .game-shell .original-menu button{border-color:#2a2622!important;color:#f4efe8!important}
 .game-shell .original-menu header button{color:#8c857c!important}
@@ -104,3 +102,7 @@
 @container (max-height:500px){
 .game-shell .original-menu>div:last-child>div:last-child{align-self:end;justify-self:end;width:min(100%,255px);min-width:0}
 }
+.game-shell .original-menu .profileDP{margin-left:auto;width:clamp(36px,8cqh,44px);aspect-ratio:1;padding:0;border-radius:50%;overflow:hidden;border:1px solid #8c857c!important;flex:none}
+.profileDP img{display:block;width:100%;height:100%;object-fit:cover}
+.game-shell .levelRank{margin-left:auto;min-height:38px;padding:7px 12px;font-weight:700;font-size:clamp(12px,2cqw,16px);border-radius:8px;white-space:nowrap}
+.game-shell .arcHub.league{z-index:80}
