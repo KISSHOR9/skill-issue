@@ -1,0 +1,34 @@
+.game-shell .locker{display:grid;grid-template-rows:auto minmax(0,1fr);padding:2.5cqh 3cqw;gap:2cqh}
+.lockerBar{display:flex;align-items:center;gap:1.6cqw}
+.lockerBar h2{font:900 clamp(19px,6cqh,32px)/1 system-ui;letter-spacing:-.05em}
+.lockerBar small{margin-right:auto;font:700 clamp(11px,3.3cqh,15px) system-ui}
+.game-shell .lockerBar button{height:clamp(36px,10cqh,46px);padding:0 12px;box-shadow:0 2px #cba877;font-size:14px}
+.game-shell .lockerBar button:last-child{font-size:23px}
+.lockerGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(92px,14cqw,142px),1fr));grid-auto-rows:max-content;align-content:start;gap:clamp(6px,1.1cqw,14px);overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:3px 4px 12px;scrollbar-width:thin}
+.game-shell .lockerGrid button[data-cast]{position:relative;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:6px 2px;color:#15335a;background:linear-gradient(#fff,#fff5de);border:2px solid white}
+.lockerGrid canvas{width:clamp(40px,14cqh,54px)!important;height:auto!important}
+.lockerGrid b,.lockerGrid small{overflow-wrap:anywhere;font:800 clamp(11px,1.57cqw,15px)/1.15 system-ui}
+.lockerGrid small{color:#476284;font-size:clamp(10px,1.4cqw,12px)}
+.game-shell .lockerGrid [data-tier=rare][data-cast]{background:linear-gradient(#ffe798,#fff8e0)}
+.game-shell .lockerGrid [data-tier=prism][data-cast]{background:linear-gradient(125deg,#acfff0,#ffe4fc,#d7d0ff)}
+.game-shell .lockerGrid button[data-cast][aria-pressed=true]{border-color:#1263fa;background:#dcf4ff;outline:0}
+.lockerGrid [aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:4px;background:#1263fa;border-radius:50%;width:18px;line-height:18px;color:white}
+.game-shell .result-screen{align-items:center;padding:0}
+.game-shell .result-panel{width:min(72cqw,530px);max-height:88cqh;padding:clamp(10px,3cqh,18px);grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(10px,2cqw,18px);border-radius:18px;box-shadow:0 4px #dfbb8a,0 9px 25px #12294e42}
+.result-panel .result-copy h2{font-size:clamp(20px,7cqh,32px);margin:5px 0;line-height:1.08}
+.result-panel .result-copy :is(p,li){font-size:clamp(12px,3.6cqh,14px);margin:3px 0;line-height:1.25}
+.result-panel .result-copy p:first-child{font-size:10px;letter-spacing:.1em;font-weight:800}
+.result-panel .result-copy ul{margin-top:7px}
+.result-panel .result-actions{padding:3px 3px 6px 10px}
+.result-panel .result-actions dl{display:none}
+.result-panel .result-actions button{font:800 clamp(12px,3.5cqh,15px)/1.15 system-ui;min-height:38px;letter-spacing:0;padding:6px;box-shadow:0 2px #c1a07c}
+.result-panel .result-actions button[data-autofocus]{font-size:clamp(15px,4.5cqh,18px);min-height:42px;box-shadow:0 3px #163f99;text-shadow:none}
+.result-screen[aria-label="Level cleared"] .result-copy h2{color:#007454}
+.result-screen[aria-label="Level cleared"] .result-copy li:last-child{color:#1556ad;font-weight:800}
+.result-screen[aria-label="Level cleared"] .result-panel{background:linear-gradient(120deg,#e2fff3,#fff9e5)!important}
+@media(prefers-reduced-motion:no-preference){
+.result-screen[aria-label="Level cleared"] .result-panel{animation:land .28s ease-out}
+@keyframes land{from{opacity:0;transform:translateY(12px) scale(.94)}}
+}
+@container(max-width:590px){.game-shell .result-panel{width:86cqw}}
+@container(max-aspect-ratio:1/1){.game-shell .result-panel{grid-template-columns:1fr;width:88cqw}.result-panel .result-actions{padding:4px 4px 8px;border:none}}

@@ -45,6 +45,7 @@ patch("next.textContent='Pay ₹'+price;","next.textContent=wallet.demo?'Back to
 require('./arcade.cjs')(patch)
 require('./sunset.cjs')(patch)
 require('./campaign.cjs')(patch,s)
+require('./cards.cjs')(patch,s)
 if(process.env.VERCEL==="1")s=s.replaceAll("fetch('/api/","fetch('/game-api/")
 fs.mkdirSync('dist',{recursive:true})
 fs.writeFileSync('dist/index.html',s)

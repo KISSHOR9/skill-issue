@@ -98,3 +98,13 @@ test('random secrets collect once on jump and never appear in daily runs',()=>{
  assert.equal(ctx.pickSecret(level,()=>0),null)
  run('arcRun=null')
 })
+test('win cards vary and include the actual next stage, unlock and final result',()=>{
+ run(part('function victory(run,level,gift)','function skyLocker')+';function dr(){return {}};function ur(){return ""};function Oe(id){return Ee.find(s=>s.id===id)}')
+ const clean={jumps:7,attemptsThisLevel:0}
+ const cards=Array.from({length:5},()=>ctx.victory(clean,1))
+ assert.equal(new Set(cards.map(c=>c.verdict)).size,5)
+ assert.match(cards[0].lines[1],/Slip Lane/)
+ assert.match(ctx.victory(clean,2,'quest-2').lines[1],/Mochi/)
+ assert.match(ctx.victory({...clean,attemptsThisLevel:11},3).lines[0],/11 deaths/)
+ assert.equal(ctx.victory(clean,100).lines[1],'Campaign complete')
+})
