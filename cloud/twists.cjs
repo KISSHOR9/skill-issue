@@ -33,5 +33,4 @@ function skyTwist(n,t,hazards,speed){
 module.exports=patch=>{
  patch('function k(id){',skyTwist.toString()+'\nfunction k(id){')
  patch('inputDelay:0,variableJump:true,baitPauses:true})','inputDelay:0,variableJump:true,baitPauses:true,...(plan?skyTwist(n,t,hazards,speed):{})})')
- patch('drawSecret(e,n,w,T);',`if(n.level.hint&&n.time<2.6){e.save();e.font="bold 15px system-ui";e.textAlign="center";const hint=n.level.hint,span=e.measureText(hint).width+32;e.fillStyle="#123563e0";e.fillRect((_ -span)/2,54,span,30);e.fillStyle="#fff";e.fillText(hint,_/2,75);e.restore()}drawSecret(e,n,w,T);`)
 }

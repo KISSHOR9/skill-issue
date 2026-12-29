@@ -1,3 +1,4 @@
+import {configured as botReady,settings,connect,telegram} from './telegram.mjs'
 const ownerEmailHash='41c76a1b270ba33dc6f8d9f11c986cbdcb4641679f07c689a59919f450ec9134'
 import {player} from './profile.mjs'
 import {daily} from './daily.mjs'
@@ -18,11 +19,14 @@ export default {async fetch(req,e){
  const accounts=!!db
  const configured=accounts&&e.RAZORPAY_KEY_ID?.startsWith('rzp_live_')&&!!e.RAZORPAY_KEY_SECRET&&!!e.RAZORPAY_WEBHOOK_SECRET
  const payments=configured&&e.PAYMENTS==='live'
- if(path==='/api/config')return json({accounts,league:accounts?2:undefined,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
+ if(path==='/api/config')return json({accounts,league:accounts?3:undefined,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
  if(!accounts)return json({error:'Wallet unavailable'},503)
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return invalid()
+ const tg=path==='/api/telegram'
+ if(tg||['/api/shop','/api/ticket','/api/admin-list','/api/admin-connect'].includes(path))e=await settings(db,e)
+ if(tg&&(!botReady(e)||req.headers.get('X-Telegram-Bot-Api-Secret-Token')!==e.BOT_WEBHOOK_SECRET))return json({error:'Forbidden'},403)
  const hook=path==='/api/webhook'
- if(!hook&&![url.origin,'https://skillissue-rage.vercel.app'].includes(req.headers.get('origin')))return json({error:'Invalid origin'},403)
+ if(!hook&&!tg&&![url.origin,'https://skillissue-rage.vercel.app'].includes(req.headers.get('origin')))return json({error:'Invalid origin'},403)
  const raw=await req.text()
  if(raw.length>65536)return invalid()
  let b
@@ -34,6 +38,7 @@ export default {async fetch(req,e){
  }
  const cookie=(t,ttl)=>json({ok:true},200,{'Set-Cookie':'__Host-si='+t+'; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age='+ttl})
  try{
+  if(tg)return await telegram(db,e,b,json)
   await init(db)
   const token=req.headers.get('cookie')?.match(/(?:^|;\s*)__Host-si=([^;]+)/)?.[1]
   if(path==='/api/logout'){
@@ -50,8 +55,8 @@ export default {async fetch(req,e){
    if(!result.meta.changes)return json({error:'Wallet key not recognized or already registered'},401)
    return cookie(session,2592000)
   }
-  if(['league','run-start','run-end','admin-find','admin-grant','google-nonce','google-login','profile','me','signout','daily-start','daily-finish','daily-board'].includes(path.slice(5))){
-   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json,ownerEmailHash)
+  if(path.startsWith('/api/admin-')||['shop','shop-buy','ticket','redeem','league','run-start','run-end','admin-find','admin-grant','google-nonce','google-login','profile','me','signout','daily-start','daily-finish','daily-board'].includes(path.slice(5))){
+   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json,ownerEmailHash,path==='/api/admin-connect'?()=>connect(db,e,b.support,json):botReady(e))
    if(path==='/api/daily-board')return await daily(db,path,b,null,json)
    if(typeof result!=='string')return result
    return await daily(db,path,b,result,json)

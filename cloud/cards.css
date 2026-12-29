@@ -38,3 +38,15 @@
 .standing img{width:38px;border-radius:50%}
 .standing.mine{background:#d7f0ff}
 .standing:first-child{color:#46688d}
+.dropShop{margin:auto;width:min(540px,93vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:18px;border-radius:18px;border:0;background:#fffbf1;color:#132239;font:600 14px/1.4 system-ui}
+.dropShop::backdrop{background:#06173199}
+.dropShop :is(header,article,form){display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0}
+.dropShop input{min-width:0;flex:1;border:1px solid #abc;border-radius:9px;padding:10px}
+.dropShop button{padding:10px;border-radius:10px}
+.dropShop output{display:block;margin-block:8px}
+.dropShop strong{font-size:21px}
+.game-shell button,.cc-box button,.dropShop button{background:#111215!important;color:#fff!important;border:1px solid #323338!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.game-shell button :is(span,b,small,svg),.cc-box button :is(span,small,b){color:inherit!important}
+.game-shell button[aria-pressed=true],.cc-box button[aria-pressed=true]{outline:3px solid #35b8ff!important;outline-offset:-3px}
+.game-shell button:hover,.dropShop button:hover{background:#25272b!important}
+.game-shell button:disabled,.dropShop button:disabled{opacity:.54}

@@ -1,3 +1,4 @@
+import {store} from './store.mjs'
 import {setupLeague,identity,league} from './league.mjs'
 import {digest} from './d1.mjs'
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))
@@ -24,7 +25,7 @@ export async function verifyGoogle(token,aud,nonce){
  if(!await crypto.subtle.verify(algo,pub,decode(s),new TextEncoder().encode(h+'.'+p)))throw Error()
  return {owner:await digest('google:'+claims.sub),email:claims.email_verified===true&&typeof claims.email==='string'?claims.email.toLowerCase():''}
 }
-export async function player(db,path,b,req,client,json,adminHash){
+export async function player(db,path,b,req,client,json,adminHash,bot){
  await db.prepare('CREATE TABLE IF NOT EXISTS players (owner TEXT PRIMARY KEY, name TEXT, avatar INTEGER, session TEXT UNIQUE, expires INTEGER)').run()
  await setupLeague(db)
  const cookie=req.headers.get('cookie')||''
@@ -37,6 +38,7 @@ export async function player(db,path,b,req,client,json,adminHash){
   let owner,email
   try{({owner,email}=await verifyGoogle(b.credential,client,cookie.match(/(?:^|;\s*)__Host-challenge=([^;]+)/)?.[1]))}
   catch{return json({error:'Google verification failed. Try again.'},401)}
+  if(await db.prepare('SELECT 1 FROM bans WHERE owner=?').bind(owner).first())return json({error:'Profile suspended'},403)
   const session=crypto.randomUUID()+crypto.randomUUID()
   await db.prepare(`INSERT INTO players(owner,session,expires) VALUES(?,?,unixepoch()+2592000)
    ON CONFLICT(owner) DO UPDATE SET session=excluded.session,expires=excluded.expires`).bind(owner,await digest(session)).run()
@@ -48,7 +50,9 @@ export async function player(db,path,b,req,client,json,adminHash){
  }
  const token=cookie.match(/(?:^|;\s*)__Host-player=([^;]+)/)?.[1]
  const user=token&&await db.prepare('SELECT owner,name,avatar,session FROM players WHERE session=? AND expires>unixepoch()').bind(await digest(token)).first()
- if(['/api/league','/api/admin-find','/api/admin-grant','/api/run-start','/api/run-end'].includes(path))return league(db,path,b,user,json)
+ if(user&&path!=='/api/signout'&&await db.prepare('SELECT 1 FROM bans WHERE owner=?').bind(user.owner).first())return json({error:'Profile suspended'},403)
+ if(path.startsWith('/api/admin-')||['shop','shop-buy','ticket','redeem'].includes(path.slice(5)))return store(db,path.slice(5),b,user,json,bot)
+ if(['/api/league','/api/run-start','/api/run-end'].includes(path))return league(db,path,b,user,json)
  if(path==='/api/me')return json({player:user?await identity(db,user,user.session):null})
  if(!user)return json({error:'Sign in with Google'},401)
  if(path==='/api/signout'){

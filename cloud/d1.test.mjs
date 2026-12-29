@@ -139,12 +139,57 @@ test('UID stability, campaign ranking, duplicate clears and owner-only manual gr
  assert.deepEqual(board.map(r=>r.uid),[c,b,a])
  assert.equal(board[2].clears,1)
  assert.equal((await (await send('me')).json()).player.uid,c)
- const grant={uid:a,item:'studio-7',receipt:'123456789012'}
+ const grant={uid:a,item:'studio-7'}
  assert.equal((await send('admin-grant',grant)).status,403)
  sql.prepare('UPDATE league SET admin_session=? WHERE owner=?').run(await digest('fixture-3'),'fixture-3')
  assert.equal((await send('admin-grant',grant)).status,200)
- assert.equal((await send('admin-grant',{...grant,uid:b})).status,409)
+ assert.equal((await send('admin-grant',grant)).status,409)
  cookie='__Host-player=fixture-1'
  assert.deepEqual((await (await send('me')).json()).player.items,['studio-7'])
  assert.equal((await send('admin-find',{uid:b})).status,403)
+})
+test('admin controls, shop and single-use Telegram delivery',async t=>{
+ const as=n=>cookie='__Host-player=fixture-'+n
+ const uid=sql.prepare("select id+10000000 uid from league where owner='fixture-2'").get().uid
+ as(2)
+ assert.equal((await send('admin-list')).status,403)
+ as(3)
+ const credit={uid,amount:2000,request:crypto.randomUUID()}
+ for(let i=0;i<2;i++)assert.equal((await send('admin-credit',credit)).status,200)
+ assert.equal((await send('admin-ban',{uid})).status,200)
+ assert.ok((await (await send('admin-list')).json()).users.find(x=>x.uid===uid).banned)
+ assert.equal((await send('admin-unban',{uid})).status,200)
+ assert.equal((await send('admin-drop',{name:'Sky',price:50,credits:400,items:['studio-2']})).status,200)
+ as(2)
+ const cart={item:'studio-1',price:1500}
+ assert.equal((await send('shop-buy',cart)).status,200)
+ assert.equal((await send('shop-buy',cart)).status,409)
+ const {id}= (await (await send('shop')).json()).offers[0]
+ assert.equal((await send('ticket',{id})).status,503)
+ Object.assign(env,{BOT_TOKEN:'fake',BOT_WEBHOOK_SECRET:crypto.randomUUID(),CODE_SECRET:crypto.randomUUID(),BOT_SUPPORT:'mock'})
+ const calls=[]
+ t.mock.method(globalThis,'fetch',async(url,opt)=>{calls.push(JSON.parse(opt.body));return Response.json({ok:true})})
+ const key=new URL((await (await send('ticket',{id})).json()).url).searchParams.get('start')
+ const tg=b=>send('telegram',b,{'X-Telegram-Bot-Api-Secret-Token':env.BOT_WEBHOOK_SECRET})
+ const from={id:7},chat={type:'private'}
+ assert.equal((await send('telegram')).status,403)
+ await tg({message:{chat,from,text:'/accept '+key}})
+ assert.equal(calls.at(-1).payload,key)
+ const pay={invoice_payload:key,total_amount:50,currency:'XTR',telegram_payment_charge_id:'charge'}
+ await tg({pre_checkout_query:{...pay,from,id:'pre'}})
+ assert.equal(calls.at(-1).ok,true)
+ assert.equal((await tg({message:{chat,from,successful_payment:{...pay,total_amount:1}}})).status,409)
+ for(let i=0;i<2;i++)await tg({message:{chat,from,successful_payment:pay}})
+ const code=calls.at(-1).text.split('\n').pop()
+ as(1)
+ assert.equal((await send('redeem',{code})).status,409)
+ as(2)
+ assert.equal((await send('redeem',{code})).status,200)
+ assert.equal((await send('redeem',{code})).status,409)
+ const p=(await (await send('me')).json()).player
+ assert.equal(p.credits,900)
+ assert.ok(p.items.includes('studio-2'))
+ as(3)
+ assert.equal((await send('admin-delete',{uid})).status,400)
+ assert.equal((await send('admin-delete',{uid,confirm:String(uid)})).status,200)
 })

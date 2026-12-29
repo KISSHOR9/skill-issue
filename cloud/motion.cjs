@@ -9,5 +9,4 @@ module.exports=(patch,s)=>{
  const start=s.lastIndexOf('let ne=v.w*n.stretch'),end=s.indexOf(',e.restore(),n.flash',start)
  if(start<0||end<start)throw Error('runner hook')
  patch(s.slice(start,end),'paintRunner(e,n,Oe(a),w(v.x+v.w/2),T(v.y))')
- patch('const hint=n.level.hint','const hint=landscapes[zoneFor(n.level.id)][0]+"  /  "+n.level.hint')
 }
