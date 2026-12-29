@@ -62,3 +62,34 @@
 .arcHub article button{margin:2px 0;min-height:34px;padding:4px}
 .arcHub p,.arcHub small{margin:3px 0}
 }
+:root[data-world]{--ink:#162552;--page:#fff8e7;--accent:#cf2026;--art:url('/world0.webp');--wash:#fff6deeb;--color-fg:var(--ink);--color-muted:var(--ink);--color-surface:var(--page);--color-border:var(--ink);--color-accent:var(--accent);--color-bg:var(--page);--paper:var(--ink);--rim:var(--ink);--valley:var(--art) center/cover no-repeat}
+:root[data-world="Rainy Japan"]{--ink:#ffe9bb;--page:#291623;--accent:#d54709;--wash:#19142ae8;--art:url('/world1.webp');--color-accent:#ff925c}
+:root[data-world="Sky Islands"]{--ink:#132e58;--page:#fffaed;--accent:#1459ed;--wash:#deffffdf;--art:url('/world2.webp')}
+:root[data-world="Prismatic"]{--ink:#affff4;--page:#121326;--accent:#5844c3;--wash:#101026e3;--art:url('/world3.webp');--color-accent:#b399ff}
+.sunHome{background:var(--art) center/100% 100% no-repeat}
+.sunHome header{pointer-events:none}
+.sunHome header>*{pointer-events:auto}
+.sunHome header .sunProfile{width:10cqh;height:10cqh}
+.sunHome select,.sunHome button,.arcHub button,.game-shell [role=dialog] button,.result-actions button,.cc-box button{
+ font-weight:900;background:var(--page);color:var(--ink);border:solid .45cqh var(--ink);box-shadow:0 .6cqh var(--ink);text-shadow:none;border-radius:2cqh}
+.sunHome select{font-size:3.2cqh;padding:1cqh;min-height:9cqh}
+.sunHome nav{background:none;border:none;grid-template-columns:1fr 1fr 1fr 1.25fr 1fr;height:18%}
+.sunStage{inset:0;pointer-events:none;display:block}
+.sunLogo,.sunHome .sunPlay,.sunStats{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;animation:none}
+.sunLogo{top:4%;height:auto;width:auto;filter:none;font:1000 italic min(12cqh,6cqw)/1 system-ui;letter-spacing:-.065em;transform:rotate(-3deg);color:#111322;border-bottom:.9cqh solid var(--accent);text-shadow:.2cqh .4cqh #fff}
+.sunHome .sunPlay,.arcHub article>button:first-of-type,.result-actions button[data-autofocus],.cc-box button.cc-next{background:var(--accent);color:white;box-shadow:0 .7cqh var(--ink);text-shadow:none;border-color:var(--page);outline:none}
+.sunHome .sunPlay{pointer-events:auto;bottom:27%;width:min(64cqh,50%);font:1000 italic 8cqh/1 system-ui;height:14cqh;transform:rotate(-1deg)}
+.sunStats{bottom:18%;color:var(--ink);background:var(--page);text-shadow:none}
+.sunStats b{background:none;color:inherit}
+[data-world]:not([data-world=Notebook]) .sunStage{left:2%;right:51%;top:15%;bottom:15%}
+[data-world="Rainy Japan"] .sunStage{left:51%;right:2%}
+[data-world]:not([data-world=Notebook]) .sunLogo{top:17%;font-size:min(11cqh,6.7cqw);color:white;text-shadow:0 .6cqh #11142c,0 0 2cqh #11142c}
+[data-world]:not([data-world=Notebook]) .sunPlay{max-width:94%;width:90%;bottom:35%}
+[data-world=Notebook] .sunHome :is(button,select){border-radius:12% 7% 14% 6% / 22% 30% 18% 35%;font-style:italic}
+[data-world=Notebook] .sunHome .sunPlay{clip-path:polygon(1% 10%,97% 0,100% 81%,96% 95%,3% 100%,0 50%)}
+.arcHub,.game-shell [role=dialog]:not(.result-screen){background:linear-gradient(var(--wash),var(--wash)),var(--valley);text-shadow:none}
+.arcHub article,.result-panel,.cc-box,.game-shell [role=dialog] .bg-surface{background:var(--page)!important;color:var(--ink)!important;box-shadow:0 .7cqh var(--ink)}
+.arcHub small,.arcHub p,.cc-box :is(h2,small),.result-copy h2{color:var(--ink);text-shadow:none}
+.game-shell .pointer-events-none.absolute.inset-x-0.top-0{background:linear-gradient(var(--wash),transparent);text-shadow:none}
+.game-shell [role=dialog] button[aria-pressed=true]{outline:3px solid var(--color-accent)}
+[data-world=Notebook] .result-copy h2{color:#bf181e;text-decoration:underline wavy;text-decoration-thickness:2px}
