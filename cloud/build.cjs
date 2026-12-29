@@ -48,6 +48,7 @@ require('./campaign.cjs')(patch,s)
 require('./cards.cjs')(patch,s)
 require('./studio.cjs').apply(patch)
 require('./twists.cjs')(patch)
+require('./routes.cjs')(patch)
 require('./motion.cjs')(patch,s)
 const prices=fs.readFileSync('catalog.mjs','utf8').split('export const catalog=')[1]
 require('./shop.cjs')(patch,s,prices)

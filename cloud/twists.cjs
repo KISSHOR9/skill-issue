@@ -1,11 +1,11 @@
 function skyTwist(n,t,hazards,speed){
  const style=(n-1)%10,chapter=Math.floor((n-1)/10)
- const moves=['High arcs','Tap for full jump','Tight landings','Feather fall','Fast drop','Longer grace','Tiny hitbox','Early jump buffer','Short hops','Rocket jumps']
+ const moves=['High arcs','Quick buffer','Tight landings','Feather fall','Fast drop','Longer grace','Tiny hitbox','Early jump buffer','Short hops','Rocket jumps']
  const sets=['Rising teeth','Late flags','Rolling saws','Early cracks','Twin spikes','Hidden teeth','Shifting rows','High saws','Wide pits','Flag storm']
  const factor=[1.15,1,.98,1.05,1.07,1,1,1,.95,1.22][style]
  const props={jumpVel:720*factor,gravityUp:2400*factor,gravityDown:3200*factor,
   hint:moves[style]+' · '+sets[chapter]}
- if(style===1)props.variableJump=false
+ if(style===1)props.buffer=.095
  if(style===2)props.coyote=.006
  if(style===3){props.gravityUp*=1.06;props.gravityDown*=.91}
  if(style===4){props.gravityUp*=.95;props.gravityDown*=1.14}
@@ -15,6 +15,7 @@ function skyTwist(n,t,hazards,speed){
  let index=0
  for(const h of hazards){
   if(h.kind==='bait'||h.kind==='flag')continue
+  if(h.tap||h.kind==="saw"&&h.y===60)continue
   const spike=h.kind==='spike'&&h.slideTo===undefined
   if(chapter===0&&spike)Object.assign(h,{kind:'mover',amp:17,freq:7,phase:index})
   if(chapter===1&&h.kind==='fakeFlag')h.lead=.09

@@ -46,26 +46,32 @@ test('one daily claim on this device',()=>{
  run('claim().props.onClick()')
  assert.equal(run('save.cowardCredits'),11)
 })
-test('all campaigns clear with timed full jumps, without skips or shields',()=>{
+test('all campaigns clear with timed taps, holds and automatic springs, without skips or shields',()=>{
  run(part('function x(e,t,n){return Math.max','var ee=')+part('function springTraps(sim)','function Te(e,t)')+';arcRun=null')
- const {k,me,Ce}=ctx
+ const {k,me,Ce}=ctx,failed=[]
  for(let level=1;level<=100;level++){
   const course=k(level),sim=me(course,{})
   assert.ok(course.speed>=568)
-  const centers=[]
+  const targets=[]
+  let spring=false
   for(const h of course.hazards){
-   if(['bait','flag','overspike'].includes(h.kind))continue
+   if(h.kind==='spring'){spring=true;continue}
+   if(spring){spring=false;continue}
+   if(['bait','flag','overspike'].includes(h.kind)||h.kind==='saw'&&h.y===60)continue
    const x=(h.slideTo??h.x)+h.w/2
-   if(x-(centers.at(-1)??-Infinity)>150)centers.push(x)
-   else centers[centers.length-1]=(centers.at(-1)+x)/2
+   if(x-(targets.at(-1)?.x??-Infinity)>150)targets.push({x,tap:h.tap})
+   else targets.at(-1).x=(targets.at(-1).x+x)/2
   }
-  for(let frame=0;frame<2400&&!sim.dead&&!sim.won;frame++){
-   const jump=centers[0]-sim.player.x-15<=course.speed*.26
-   if(jump)centers.shift()
-   Ce(sim,1/60,{jumpPressed:jump,jumpHeld:true})
+  let hold=true
+  for(let frame=0;frame<6000&&!sim.dead&&!sim.won;frame++){
+   const goal=targets[0]
+   const jump=goal&&goal.x-sim.player.x-15<=course.speed*(goal.tap?.155:.26)
+   if(jump)hold=!targets.shift().tap
+   Ce(sim,1/120,{jumpPressed:!!jump,jumpHeld:hold})
   }
-  assert.ok(sim.won,'Level '+level+' '+sim.stats.deathCause+' at '+sim.player.x)
+  if(!sim.won)failed.push([level,sim.stats.deathCause,Math.round(sim.player.x)])
  }
+ assert.equal(failed.length,0,JSON.stringify(failed))
 })
 test('100 different hazard orders, unique names and no missing IDs',()=>{
  run('arcRun=null')
