@@ -3,8 +3,8 @@ const studio=names.map((name,i)=>({id:'studio-'+(i+1),name,emoji:'✦',blurb:'St
 module.exports={catalog:Object.fromEntries(studio.slice(4).map(s=>[s.id,s.name])),apply(patch){
  patch('function Oe(e){','Ee.splice(1,0,...'+JSON.stringify(studio)+');function Oe(e){')
  patch('character:i.includes(a)?Oe(a).id:De','character:i.includes(a)||arcPlayer?.items?.includes(a)?Oe(a).id:De')
- patch('function ke(e,t){','function ke(e,t){if(e.unlock.kind==="studio")return {owned:!!arcPlayer?.items?.includes(e.id),reason:"Studio",cost:null};')
- patch('if(!D.current.owned.includes(e)){ka();return}', 'if(!ke(Oe(e),D.current).owned){ka();return}')
+ patch('function ke(e,t){','function canEquipSkin(id,save){const skin=Oe(id);return skin.id===id&&ke(skin,save).owned}function ke(e,t){if(e.unlock.kind==="studio")return {owned:!!arcPlayer?.items?.includes(e.id),reason:"Studio",cost:null};')
+ patch('if(!D.current.owned.includes(e)){ka();return}', 'if(!canEquipSkin(e,D.current)){ka();return}')
  patch('if(r==null){ka(),b(', 'if(r==null){if(n.unlock.kind==="studio"){alert(arcPlayer?.uid?"Studio skin · "+n.name+" · UID "+arcPlayer.uid+" · Requires an owner grant.":"Sign in and save your profile to receive studio skins.");return}ka(),b(')
  patch('const state=ke(skin,save),wearing=skin.id===save.character','const state=ke(skin,save),wearing=state.owned&&skin.id===save.character')
  patch("save.owned.length+' / '","(save.owned.length+(arcPlayer?.items?.length||0))+' / '")

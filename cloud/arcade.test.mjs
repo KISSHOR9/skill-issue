@@ -112,3 +112,17 @@ test('campaign has 100 distinct combinations and daily stays independent',()=>{
  assert.equal(new Set(Array.from({length:100},(_,i)=>ctx.k(i+1).hint)).size,100)
  assert.equal(run('Ee.filter(x=>x.frame!==undefined).length'),16)
 })
+test('actual equip callback respects ownership even with the local pause flag',()=>{
+ run(part('function Oe(e){','function Ae(e){'))
+ const start=src.lastIndexOf('fe=(0,_.useCallback)(e=>{')+'fe=(0,_.useCallback)('.length
+ const callback=src.slice(start,src.indexOf(',[j]),M=',start))
+ const equip=run('(()=>{const ke=true,D={current:{owned:["bean","studio-1","quest-2"]}},ka=()=>{},Oa=()=>{},j=x=>Object.assign(D.current,x),click='+callback+';return id=>{click(id);return D.current.character}})()')
+ assert.equal(equip('studio-1'),'studio-1')
+ assert.equal(equip('quest-2'),'quest-2')
+ assert.equal(equip('studio-9'),'quest-2')
+ run("arcPlayer={items:['studio-9']}")
+ assert.equal(equip('studio-9'),'studio-9')
+ run('arcPlayer=null')
+ assert.equal(equip('bean'),'bean')
+ assert.equal(equip('studio-9'),'bean')
+})
