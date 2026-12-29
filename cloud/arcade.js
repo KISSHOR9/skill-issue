@@ -54,13 +54,13 @@ function ArcHub({save,update,close,play}){
     el('h2',null,best===null?'Fewest deaths wins':best+' deaths · personal best'),
     arcDuel&&el('p',null,arcDuel[1]!==day?'Duel expired. Start a fresh one.':'Friend · '+target+' deaths '+(best===null?'':best===target?'• Draw':best<target?'• You win!':'• Try again')),
     el('p',null,'Same traps for everyone. No skips or revives.'),
-    btn(busy?'Loading…':'Play daily →',start),
+    btn(busy?'Loading…':'Start challenge',start),
     btn(claimed?'✓ Claimed today':'Claim 3 free credits',()=>{if(!claimed&&day===arcDay())update({dailyGift:day,cowardCredits:save.cowardCredits+3})},claimed),
     btn('Challenge a friend',share,best===null),
     el('small',null,'Clear to share your score. Free credits stay on this device.'),
     el('output',null,msg)),
-   el('article',null,el('h2',null,'Global top 20'),
-    el('small',null,arcPlayer?.name?'Ranked · best daily finish counts':'Local play · open Profile to rank'),
+   el('article',null,el('h2',null,'Daily challenge only'),
+    el('small',null,arcPlayer?.name?'Separate from campaign rankings':'Local play · open Profile to rank'),
     !rows?el('p',null,rows===null?'Loading…':'Board offline'):rows.length?rows.map(({alias,best,avatar,name},i)=>el('p',{key:alias,className:'arcRow'},el('img',{src:'/avatars/'+avatar+'.webp',alt:''}),(i+1)+'. '+name+(mine===alias?' (you)':'')+' · '+best+' deaths')):el('p',null,'No finishers yet. Take #1.'),
     el('small',null,'Rare skins · 3 / 12 / 30 campaign clears'))))
 }

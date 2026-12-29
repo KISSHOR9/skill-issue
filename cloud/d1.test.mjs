@@ -91,3 +91,43 @@ test('Vercel origin reaches the Worker but unknown origins cannot post',async()=
  assert.equal((await send(route,{},{origin:'https://skillissue-rage.vercel.app'})).status,200)
  assert.equal((await send(route,{},{origin:'https://evil.example'})).status,403)
 })
+
+test('UID stability, campaign ranking, duplicate clears and owner-only manual grants',async()=>{
+ const {digest}=await import('./d1.mjs')
+ async function login(n){
+  const key='fixture-'+n,session=await digest(key)
+  sql.prepare('INSERT INTO players(owner,name,avatar,session,expires) VALUES(?,?,1,?,unixepoch()+3600)').run(key,'Test'+n,session)
+  sql.prepare('INSERT INTO league(owner) VALUES(?)').run(key)
+  cookie='__Host-player='+key
+  return (await (await send('me')).json()).player.uid
+ }
+ async function play(level,event){
+  const {nonce}=await (await send('run-start',{level})).json()
+  if(event==='clear')assert.equal((await send('run-end',{nonce,event})).status,409)
+  sql.prepare('UPDATE league SET started=started-15 WHERE nonce=?').run(nonce)
+  assert.equal((await send('run-end',{nonce,event})).status,200)
+  assert.equal((await send('run-end',{nonce,event})).status,409)
+ }
+ const a=await login(1)
+ await play(1,'death')
+ await play(1,'clear')
+ await play(1,'clear')
+ const b=await login(2)
+ await play(1,'clear')
+ const c=await login(3)
+ await play(1,'death')
+ await play(1,'clear')
+ await play(2,'clear')
+ const board=(await (await send('league')).json()).results
+ assert.deepEqual(board.map(r=>r.uid),[c,b,a])
+ assert.equal(board[2].clears,1)
+ assert.equal((await (await send('me')).json()).player.uid,c)
+ const grant={uid:a,item:'studio-7',receipt:'123456789012'}
+ assert.equal((await send('admin-grant',grant)).status,403)
+ sql.prepare('UPDATE league SET admin_session=? WHERE owner=?').run(await digest('fixture-3'),'fixture-3')
+ assert.equal((await send('admin-grant',grant)).status,200)
+ assert.equal((await send('admin-grant',{...grant,uid:b})).status,409)
+ cookie='__Host-player=fixture-1'
+ assert.deepEqual((await (await send('me')).json()).player.items,['studio-7'])
+ assert.equal((await send('admin-find',{uid:b})).status,403)
+})

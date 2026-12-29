@@ -17,7 +17,7 @@ export default {async fetch(req,e){
  const accounts=!!db
  const configured=accounts&&e.RAZORPAY_KEY_ID?.startsWith('rzp_live_')&&!!e.RAZORPAY_KEY_SECRET&&!!e.RAZORPAY_WEBHOOK_SECRET
  const payments=configured&&e.PAYMENTS==='live'
- if(path==='/api/config')return json({accounts,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
+ if(path==='/api/config')return json({accounts,league:accounts?1:undefined,googleClient:accounts?e.GOOGLE_CLIENT_ID:undefined,payments:!!payments,ads:e.H5_APPROVED==='yes'})
  if(!accounts)return json({error:'Wallet unavailable'},503)
  if(req.method!=='POST'||!req.headers.get('content-type')?.startsWith('application/json'))return invalid()
  const hook=path==='/api/webhook'
@@ -49,8 +49,8 @@ export default {async fetch(req,e){
    if(!result.meta.changes)return json({error:'Wallet key not recognized or already registered'},401)
    return cookie(session,2592000)
   }
-  if(['google-nonce','google-login','profile','me','signout','daily-start','daily-finish','daily-board'].includes(path.slice(5))){
-   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json)
+  if(['league','run-start','run-end','admin-find','admin-grant','google-nonce','google-login','profile','me','signout','daily-start','daily-finish','daily-board'].includes(path.slice(5))){
+   const result=await player(db,path,b,req,e.GOOGLE_CLIENT_ID,json,e.ADMIN_EMAIL_HASH)
    if(path==='/api/daily-board')return await daily(db,path,b,null,json)
    if(typeof result!=='string')return result
    return await daily(db,path,b,result,json)
@@ -97,3 +97,4 @@ export default {async fetch(req,e){
   return json({success:true,credits:packs[p.amount]})
  }catch(err){return json({error:'Unable to confirm. Check wallet before retrying.'},502)}
 }}
+

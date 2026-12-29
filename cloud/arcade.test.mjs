@@ -77,11 +77,11 @@ test('100 different hazard orders, unique names and no missing IDs',()=>{
 test('campaign collection ignores repeats, preserves older purchases and excludes skips',()=>{
  let save=ctx.campaignReward({unlocked:4,totalClears:5,skipped:[2],owned:['bean']})
  assert.deepEqual([...save.campaignWins],[1,3])
- assert.deepEqual([...save.owned],['bean','quest-2'])
+ assert.deepEqual([...save.owned],['bean','studio-1','quest-2'])
  save=ctx.campaignReward(save,3)
  assert.equal(save.campaignWins.length,2)
  for(let i=1;i<=100;i++)save=ctx.campaignReward(save,i)
- assert.equal(save.owned.length,51)
+ assert.equal(save.owned.length,55)
  assert.equal(run('Ee.filter(s=>s.prism).length'),5)
  assert.equal(run('new Set(Ee.map(s=>s.id)).size===Ee.length'),true)
 })
@@ -107,4 +107,8 @@ test('win cards vary and include the actual next stage, unlock and final result'
  assert.match(ctx.victory(clean,2,'quest-2').lines[1],/Mochi/)
  assert.match(ctx.victory({...clean,attemptsThisLevel:11},3).lines[0],/11 deaths/)
  assert.equal(ctx.victory(clean,100).lines[1],'Campaign complete')
+})
+test('campaign has 100 distinct combinations and daily stays independent',()=>{
+ assert.equal(new Set(Array.from({length:100},(_,i)=>ctx.k(i+1).hint)).size,100)
+ assert.equal(run('Ee.filter(x=>x.frame!==undefined).length'),16)
 })

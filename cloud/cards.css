@@ -32,3 +32,9 @@
 }
 @container(max-width:590px){.game-shell .result-panel{width:86cqw}}
 @container(max-aspect-ratio:1/1){.game-shell .result-panel{grid-template-columns:1fr;width:88cqw}.result-panel .result-actions{padding:4px 4px 8px;border:none}}
+.arcHub.league>article{max-width:740px;margin:2cqh auto;padding:8px 14px}
+.standing{display:grid;grid-template-columns:9% 53% 19% 19%;align-items:center;padding:7px 0;font-weight:800;border-bottom:1px solid #bed6ed;font-variant-numeric:tabular-nums}
+.standing span{display:flex;align-items:center;text-align:left;gap:10px}
+.standing img{width:38px;border-radius:50%}
+.standing.mine{background:#d7f0ff}
+.standing:first-child{color:#46688d}

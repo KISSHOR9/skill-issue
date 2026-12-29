@@ -36,15 +36,27 @@ function SunsetHome({save,level,onStart,onToggleMute,onOpenSelect,onOpenStats,on
    button('👕 Skins',onOpenCast,{'data-open-cast':true}),button('🏆 Rankings',()=>open('rank')),
    button('🪙 Credits',()=>openCredits(save.cowardCredits),{className:'cc-open'})))
 }
-function SunsetRanks({close,daily}){
- const el=_.createElement,[rows,set]=_.useState(null)
- _.useEffect(()=>{rpc('daily-board').then(data=>set(data.results)).catch(()=>set(false))},[])
- return el('section',{className:'arcHub sunRanks'},
-  el('header',null,el('button',{onClick:close},'← Back'),el('strong',null,'🏆 RANKINGS'),el('button',{onClick:daily},'Play daily')),
-  el('h2',null,'Global daily top 20 · Fewest deaths wins'),
-  !rows?el('p',null,rows===null?'Loading…':'Rankings unavailable'):!rows.length?
-  el('article',null,el('h2',null,'The podium is empty!'),el('p',null,'Finish a daily run with your profile to claim first place.'),el('button',{onClick:daily},'Play daily →')):
-  el('div',null,el('article',{className:'podium'},[1,0,2].map(i=>rows[i]&&el('div',{key:i},
-   el('img',{src:'/avatars/'+rows[i].avatar+'.webp',alt:''}),['🥇','🥈','🥉'][i],el('b',null,rows[i].name),rows[i].best+' deaths'))),
-   el('article',null,rows.map((u,i)=>el('p',{className:'arcRow',key:u.alias},i+1,el('img',{src:'/avatars/'+u.avatar+'.webp',alt:''}),u.name,el('b',null,u.best+' deaths'))))))
+let leagueQueue=Promise.resolve(),leagueNotice=''
+function trackRun(event,level){
+ if(arcRun||!arcPlayer?.uid||!arcPlayer.name)return
+ const uid=arcPlayer.uid
+ leagueQueue=leagueQueue.then(async ticket=>{
+  if(uid!==arcPlayer?.uid)return
+  if(event==='start')return rpc('run-start',{level})
+  if(ticket?.nonce)await rpc('run-end',{nonce:ticket.nonce,event})
+ }).catch(()=>{leagueNotice='A run could not sync. Check your connection.'})
+}
+function SunsetRanks({close,profile}){
+ const h=_.createElement,[rows,set]=_.useState(null)
+ _.useEffect(()=>{let alive=true
+  leagueQueue.then(()=>rpc('league')).then(data=>{if(alive)set(data.results)}).catch(()=>{if(alive)set(false)})
+  return ()=>{alive=false}
+ },[])
+ return h('section',{className:'arcHub league'},
+  h('header',null,h('button',{onClick:close},'← Back'),h('strong',null,'🏆 Campaign rankings'),h('button',{onClick:profile},arcPlayer?.uid?'UID '+arcPlayer.uid:'Sign in')),
+  h('p',null,leagueNotice||'Most distinct levels cleared wins. Fewer deaths break ties.'),
+  !arcPlayer?.name&&h('p',null,'Save a Google profile before playing to enter the board.'),
+  !rows?h('p',null,rows===null?'Loading…':'Rankings unavailable. Try again later.'):!rows.length?h('article',null,'First signed-in clear takes the lead.'):
+  h('article',null,h('div',{className:'standing'},'#','Player','Clears','Deaths'),rows.map((r,i)=>h('div',{key:r.uid,className:'standing'+(r.uid===arcPlayer?.uid?' mine':'')},
+   i+1,h('span',null,h('img',{src:'/avatars/'+r.avatar+'.webp',alt:''}),h('b',null,r.name,h('small',null,'UID '+r.uid))),r.clears,r.deaths))))
 }

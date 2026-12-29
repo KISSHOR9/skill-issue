@@ -35,9 +35,10 @@ function ArcProfile({done}){
   try{arcPlayer=await rpc('profile',{name:name.trim(),avatar});done()}catch(e){tell(e.message)}
  }
  return el('section',{className:'arcHub'},
-  el('header',null,el('strong',null,'PLAYER PROFILE'),act('Back',done)),
-  el('p',null,'Your nickname and avatar appear on the daily leaderboard.'),
+  el('header',null,el('strong',null,'PLAYER PROFILE'),user?.admin&&act('Admin',()=>location.assign('/admin.html')),act('Back',done)),
+  el('p',null,'Campaign rankings use your nickname and avatar.'),
   user?el('article',null,
+   user.uid&&el('strong',null,'UID '+user.uid),
    el('input',{placeholder:'Nickname',value:name,maxLength:16,onChange:e=>rename(e.target.value)}),
    act('Save profile',save),act('Sign out',async()=>{try{await rpc('signout');arcPlayer=null;done()}catch(e){tell(e.message)}}),
    el('output',null,msg),

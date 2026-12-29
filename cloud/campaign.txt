@@ -23,7 +23,7 @@ Bottomless|ppcppgPf?dppMppscp?pfpGppffp
 # Moving targets
 Side Swipe|dddcRd?dgfdmdcddPsfdrdg
 Pendulum|mSmcmS?mpfmsmcmGmfmsmrd
-U Turn|drgcDpd?fcmdrgrdmcfdpgd
+U Turn|drgcDpsd?fcmdrgrdmcfdpgd
 Rolling Start|ssDssm?scdsfsdsGsdmsfsd
 Spring Fever|mmpmMmc?mfmdmgmmPmfmsmr
 Late Brake|rdDrdc?rdFddgddfrCddspr
@@ -38,7 +38,7 @@ Sneak Peak|cgggcG?fcggscggmcFgggpd
 Double Take|ggrGgr?ggpggfcggDggfsgm
 Memory Leak|gprmgp?rfmgprmcgprmfgpd
 Quiet Part|GgGcgG?fgGmpgGcgGfdrggr
-Crowded House|sggmgg?dggfcsggmgGdggfs
+Crowded House|sggmggp?dggfcsggmgGdggfs
 Wrong Shadow|fgfgGd?crfgfgpcdfgGfggs
 Ghost Train|dgggpg?ggmfsgggcgGgfggd
 Blackout|ggcpggfm?ggsggdpGg?cfggmggfff
@@ -60,21 +60,21 @@ Roof Garden|cpccmrc?cpgfcpcdmrccpgfc
 Stay Grounded|cccrcccd?cccfcccgcccmcccf
 False Ceiling|fcfcgfc?pcfcrfcfdgccscmf
 Long Hall|ccccSccc?cdFccccMccccgfcr
-Pressure Plate|pcdpcdc?pfcdpcdpcGcpfcdm
-No Flight|cmcsccm?csccfcmdsccmgscf
-Sky Trap|cgccgmc?cgfcgdcgcscgcpfcd
+Pressure Plate|pcdpcdrc?pfcdpcdpcGcpfcdm
+No Flight|cmcsccrm?csccfcmdsccmgscf
+Sky Trap|cgccgmrc?cgfcgdcgcscgcpfcd
 Lockdown|ccrdccgf?ccmpccsdcc?fgccpmccffcc
 # Flag games
 Finish Later|ffDffpc?fdrffmfgcffsffpg
 Red Carpet|rfrfrfc?frfrfpfmfrfrfcfg
-Pole Position|fdgfmdf?sgfpcfmdfgsfdfmg
-Flag Factory|fffCfff?dfffmfffgfffpsffs
+Pole Position|fdgfmdrf?sgfpcfmdfgsfdfmg
+Flag Factory|fffCffrf?dfffmfffgfffpsffs
 Almost There|rpmgdscr?pdmsgcfdfmfgffff
 Bad Advice|fcfgfcfp?fcfmfcfdfcfsfcfr
-Double Bluff|ffppffgg?ffddffmmffccffss
+Double Bluff|ffppffrgg?ffddffmmffccffss
 Wrong Address|gsfDfsgr?pfcpfrmfpgfdffcs
-Trust Issues|fGpfDmf?cgsffpsfmffdgfgcf
-Red Wedding|ffpcfffm?ffgsfffddff?csffmgffffff
+Trust Issues|fGpfDmrf?cgsffpsfmffdgfgcf
+Red Wedding|ffpcffrfm?ffgsfffddff?csffmgffffff
 # Rhythm changes
 Heartbeat|rRrdDdf?gGgmMmpPpsSscCffr
 Offbeat|DpRdmGsf?msPdcRggfDpsMscfd

@@ -4,7 +4,7 @@ module.exports=patch=>{
  patch('</head>','<link rel=preload as=image href=/sky.webp><style>'+read('sunset.css')+'</style></head>')
  patch('let arcRun=null',read('sunset.js')+'\nlet arcRun=null')
  patch("n==='title'&&te!=='daily'&&(0,N.jsx)(Kr,{arcOpen:()=>E('daily'),save:e,",`
- n==='title'&&te==='rank'&&(0,N.jsx)(SunsetRanks,{close:()=>E(null),daily:()=>E('daily')}),
+ n==='title'&&te==='rank'&&(0,N.jsx)(SunsetRanks,{close:()=>E(null),profile:()=>E('profile')}),
  n==='title'&&te==='profile'&&(0,N.jsx)(ArcProfile,{done:()=>E(null)}),
  n==='title'&&!['rank','profile','daily'].includes(te)&&(0,N.jsx)(SunsetHome,{open:E,save:e,`)
  patch('e.fillStyle=m.tint,e.globalAlpha=.4+h*.25','sunsetPaint(e,o,s,n);e.fillStyle=m.tint,e.globalAlpha=.025')

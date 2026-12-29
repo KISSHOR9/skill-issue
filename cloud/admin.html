@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skill Issue · Skin delivery</title>
+<style>body{background:#dcefff url(/islands.webp) center/cover fixed;font:16px system-ui;color:#152e53}main{max-width:490px;background:#fffaf0;margin:6vh auto;padding:24px;border-radius:20px}button,input,select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #abc;border-radius:10px;font:inherit;margin:6px 0 14px}button{background:#1459ed;color:white;font-weight:bold}output{display:block;font-weight:bold}button:disabled{opacity:.5}</style>
+<main><a href="/">← Game</a><h1>Skin delivery</h1><output id="message">Checking access…</output>
+<section hidden id="tools"><label>Player UID<input inputmode="numeric" id="uid"></label><button id="find">Find player</button>
+<section id="details" hidden><h2 id="player"></h2><p id="owned"></p><label>Skin<select id="item"></select></label>
+<label>UPI reference<input id="ref" inputmode="numeric" maxlength="12" autocomplete="off"></label>
+<label><input id="paid" type="checkbox" style="width:auto"> I verified the amount and reference in my bank account.</label><button id="send">Deliver skin</button></section></section></main>
+<script>
+const skins=CATALOG
+const el=id=>document.getElementById(id),tell=text=>el('message').textContent=text
+async function call(route,data={}){
+ const res=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const result=await res.json()
+ if(!res.ok)throw Error(result.error)
+ return result
+}
+let selected
+function show(p){
+ selected=p
+ el('player').textContent=p.name+' · '+p.uid
+ el('owned').textContent='Delivered · '+(p.items.map(id=>skins[id]).join(', ')||'None')
+ el('item').replaceChildren(...Object.entries(skins).filter(([id])=>!p.items.includes(id)).map(([id,name])=>new Option(name,id)))
+ el('details').hidden=false
+ el('paid').checked=false
+ el('ref').value=''
+}
+el('uid').oninput=()=>{selected=null;el('details').hidden=true}
+el('find').onclick=async()=>{
+ const uid=Number(el('uid').value)
+ try{const p=await call('admin-find',{uid});if(uid===Number(el('uid').value)){show(p);tell('Check player and payment before delivery.')}}catch(e){tell(e.message)}
+}
+el('send').onclick=async()=>{
+ const item=el('item').value,receipt=el('ref').value
+ if(!selected||!item||!el('paid').checked||!/^\d{12}$/.test(receipt))return tell('Verify payment and enter the 12-digit reference.')
+ if(!confirm('Deliver '+skins[item]+' to '+selected.name+' · '+selected.uid+'?'))return
+ el('send').disabled=true
+ try{show(await call('admin-grant',{uid:selected.uid,item,receipt}));tell('Delivered. Player can reload the game.')}catch(e){tell(e.message)}finally{el('send').disabled=false}
+}
+call('me').then(({player})=>{el('tools').hidden=!player?.admin;tell(player?.admin?'Manual verification only.':'Owner only. Sign in through the game profile.')}).catch(()=>tell('Account service unavailable.'))
+</script></html>
