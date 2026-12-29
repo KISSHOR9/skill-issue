@@ -45,33 +45,33 @@
 .dropShop button{padding:10px;border-radius:10px}
 .dropShop output{display:block;margin-block:8px}
 .dropShop strong{font-size:21px}
-.game-shell button,.cc-box button,.dropShop button{background:#111215!important;color:#fff!important;border:1px solid #323338!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
+.game-shell button,.cc-box button,.dropShop button{background:#17181b!important;color:#fff!important;border:1px solid #323338!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
 .game-shell button :is(span,b,small,svg),.cc-box button :is(span,small,b){color:inherit!important}
 .game-shell button[aria-pressed=true],.cc-box button[aria-pressed=true]{outline:3px solid #35b8ff!important;outline-offset:-3px}
 .game-shell button:hover,.dropShop button:hover{background:#25272b!important}
 .game-shell button:disabled,.dropShop button:disabled{opacity:.54}
 
 /* Classic campaign */
-:root{--color-bg:#0c0c0b;--color-fg:#f6f0e7;--color-muted:#aaa6a2;--color-border:#353533;--color-surface:#161615;--color-accent:#ed2037;--blue:#ef3046;--cream:#f6f0e7}
-.game-shell,.game-shell .original-menu{background:#0c0c0b;color:#f6f0e7}
+:root{--color-bg:#101113;--color-fg:#faf7ef;--color-muted:#bcbab6;--color-border:#343539;--color-surface:#1c1d20;--color-accent:#ed2037;--blue:#ef3046;--cream:#faf7ef}
+.game-shell,.game-shell .original-menu{background:#101113;color:#faf7ef}
 .original-menu>header{align-items:center}
 .classicLinks{display:flex;gap:8px;margin-left:auto;margin-right:10px}
 .original-menu .classicLinks button{padding:0 12px;height:clamp(34px,7cqh,44px);font:600 clamp(11px,2.6cqh,14px) system-ui;border-radius:6px}
-.game-shell .original-menu button{background:transparent!important;border-color:#353533!important;border-radius:6px}
+.game-shell .original-menu button{background:transparent!important;border-color:#343539!important;border-radius:6px}
 .game-shell .original-menu h1{font-size:min(19cqh,12cqw);line-height:.85;letter-spacing:-.025em}
 .game-shell .original-menu>div:last-child>div:last-child{align-self:end;justify-self:end;width:clamp(238px,26cqw,430px);min-width:0}
-.game-shell .original-menu button[data-autofocus],.game-shell .result-actions button[data-autofocus]{background:#f6f0e7!important;color:#101010!important;border-color:#f6f0e7!important}
-.game-shell .original-menu button.cc-open{background:#271e0c!important;color:#ffd05b!important;border-color:#805d20!important}
-.game-shell .original-menu button:hover,.game-shell .lockerGrid button:hover{border-color:#f6f0e7!important}
+.game-shell .original-menu button[data-autofocus],.game-shell .result-actions button[data-autofocus]{background:#faf7ef!important;color:#101113!important;border-color:#faf7ef!important}
+.game-shell .original-menu button.cc-open{background:#1c1d20!important;color:#faf7ef!important;border-color:#454649!important}
+.game-shell .original-menu button:hover,.game-shell .lockerGrid button:hover{border-color:#faf7ef!important}
 .game-shell button:focus-visible{outline:2px solid #f34b59!important;outline-offset:2px}
 .game-shell .pointer-events-none.absolute.inset-x-0.top-0{background:linear-gradient(#08080adb,transparent);padding-bottom:6cqh}
 .game-shell .pointer-events-none.absolute.inset-x-0.top-0 .text-muted{color:#eee9e3;text-shadow:0 1px 3px #000}
-.game-shell .arcHub,.game-shell [role=dialog]:not(.result-screen),dialog.dropShop,.cc-box{background:#101010!important;color:#f6f0e7!important}
+.game-shell .arcHub,.game-shell [role=dialog]:not(.result-screen),dialog.dropShop,.cc-box{background:#101113!important;color:#faf7ef!important}
 .game-shell .result-screen{background:#05050799!important}
-.game-shell .arcHub article,.game-shell .result-screen .result-panel,.game-shell [role=dialog] .bg-surface,dialog.dropShop,.cc-box{background:#171717!important;color:#f6f0e7!important;border:1px solid #373737!important;box-shadow:none!important;border-radius:12px}
+.game-shell .arcHub article,.game-shell .result-screen .result-panel,.game-shell [role=dialog] .bg-surface,dialog.dropShop,.cc-box{background:#1c1d20!important;color:#faf7ef!important;border:1px solid #373737!important;box-shadow:none!important;border-radius:12px}
 .game-shell .result-panel .result-actions{border-color:#383838}
 .game-shell .result-panel .result-copy h2,.game-shell .arcHub strong{color:#ff4053}
-.game-shell .result-screen[aria-label="Level cleared"] .result-copy h2,.game-shell .result-screen .result-copy li:last-child,.game-shell .arcHub h2,.game-shell .arcHub .mine,.cc-box header span{color:#fff2dd}
+.game-shell .result-screen[aria-label="Level cleared"] .result-copy h2,.game-shell .result-screen .result-copy li:last-child,.game-shell .arcHub h2,.game-shell .arcHub .mine,.cc-box header span{color:#faf7ef}
 .game-shell .arcHub :is(small,output),.cc-box .cc-bottom small,.game-shell .result-copy p{color:#c9c5bf}
 .game-shell .arcHub input,.dropShop input{background:#0b0b0b;color:white;border:1px solid #555}
 .game-shell button[aria-pressed=true],.cc-box button[aria-pressed=true]{outline-color:#f73449!important}
@@ -92,3 +92,6 @@
 }
 .game-shell .standing.mine{background:#351920}
 .game-shell .standing:first-child{color:#ccc}
+.game-shell .original-menu h1,.game-shell .pointer-events-none.absolute.inset-x-0.top-0 .font-display{color:#faf7ef;text-shadow:0 0 22px #fff8df12}
+.game-shell .original-menu h1 span{color:#ed2037;text-shadow:none}
+.game-shell button:not(.cc-open):not([data-autofocus]){color:#faf7ef!important}

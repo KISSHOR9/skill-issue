@@ -9,6 +9,9 @@ module.exports=patch=>{
  n==='title'&&!['rank','profile','daily'].includes(te)&&(0,N.jsx)(SunsetHome,{open:E,save:e,`)
 
 
+ patch('e.fillStyle=m.tint,e.globalAlpha=.4+h*.25','e.fillStyle=m.tint,e.globalAlpha=.06+h*.05')
+ patch('e.globalAlpha=.45;let te=', 'e.globalAlpha=.18;let te=')
+ patch('e.fillStyle=d,e.fillRect(-20,300,_+40,3)','e.fillStyle=l,e.fillRect(-20,300,_+40,3)')
  patch('We(e,_,300,y,n.time,m,h,l)','void 0')
  patch('e.fillRect(r+4,T(0,64),3,64),e.fillStyle=l','e.fillRect(r+4,T(0,64),3,64),e.fillStyle="#ff4269"')
 }

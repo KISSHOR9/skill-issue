@@ -143,10 +143,10 @@ test('stance is anchored, airborne feet tuck and stronger impacts compress more'
  for(let i=0;i<30;i++)ctx.followLanding(sim,1/60,0,false)
  assert.ok(Math.abs(sim.rig.drop)<.01)
 })
-test('classic canvas uses original grid and accent floor without landscape overlays',()=>{
- assert.ok(src.includes('e.globalAlpha=.45;let te='))
- assert.ok(src.includes('e.fillStyle=f,e.fillRect(-20,300,_+40,200),e.fillStyle=d,e.fillRect(-20,300,_+40,3)'))
- assert.ok(src.includes('e.fillStyle=m.tint,e.globalAlpha=.4+h*.25'))
+test('classic canvas uses matte grid and ivory floor edge without landscape overlays',()=>{
+ assert.ok(src.includes('e.globalAlpha=.18;let te='))
+ assert.ok(src.includes('e.fillStyle=f,e.fillRect(-20,300,_+40,200),e.fillStyle=l,e.fillRect(-20,300,_+40,3)'))
+ assert.ok(src.includes('e.fillStyle=m.tint,e.globalAlpha=.06+h*.05'))
  assert.doesNotMatch(src,/sunsetPaint|sunsetFloor|worldAtlas|skyBackdrop/)
 })
 test('runner renders every skin during run, ascent and descent',()=>{
