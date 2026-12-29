@@ -143,19 +143,14 @@ test('stance is anchored, airborne feet tuck and stronger impacts compress more'
  for(let i=0;i<30;i++)ctx.followLanding(sim,1/60,0,false)
  assert.ok(Math.abs(sim.rig.drop)<.01)
 })
-test('ten distinct scenery bands and valid atlas bounds for all levels',()=>{
- ctx.Image=class {naturalWidth=1672;naturalHeight=941}
- run(part('const landscapes=[','function SunsetHome'))
- const samples=[]
- const canvas=new Proxy({drawImage:(image,x,y,w,h)=>{assert.ok(x>=0&&y>=0&&x+w<=image.naturalWidth&&y+h<=image.naturalHeight);samples.push([x,y])}},{get:(obj,k)=>obj[k]||(()=>{})})
- for(let id=1;id<=100;id++){
-  assert.equal(run('zoneFor('+id+')'),Math.floor((id-1)/10))
-  ctx.sunsetPaint(canvas,1536,691,{time:1,level:{id},player:{x:1200}})
-  ctx.sunsetFloor(canvas,860,1000,id)
- }
- assert.equal(new Set(samples.map(String)).size,10)
+test('classic canvas uses original grid and accent floor without landscape overlays',()=>{
+ assert.ok(src.includes('e.globalAlpha=.45;let te='))
+ assert.ok(src.includes('e.fillStyle=f,e.fillRect(-20,300,_+40,200),e.fillStyle=d,e.fillRect(-20,300,_+40,3)'))
+ assert.ok(src.includes('e.fillStyle=m.tint,e.globalAlpha=.4+h*.25'))
+ assert.doesNotMatch(src,/sunsetPaint|sunsetFloor|worldAtlas|skyBackdrop/)
 })
 test('runner renders every skin during run, ascent and descent',()=>{
+ ctx.Image=class {naturalWidth=1672;naturalHeight=941}
  run(part('var Me={time:0','var ze=o(')+part('const suits=[','function Ue('))
  const canvas=new Proxy({createLinearGradient:()=>({addColorStop(){}})},{get:(obj,k)=>obj[k]||(()=>{})})
  ctx.arcPlayer={items:ctx.Ee.map(s=>s.id)}

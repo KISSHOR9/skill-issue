@@ -1,6 +1,6 @@
 :root{--color-fg:#142e56;--color-bg:#a0dcff;--color-muted:#405879;--color-border:#89afd4;--color-surface:#fffaf0;--color-accent:#d32e41;--blue:#105ae9;--cream:#fffaf0}
 .game-shell{container-type:size;isolation:isolate;background:#70caff}
-.sunHome{position:absolute;inset:0;background:#69bcff url('/sky.webp') center/100% 100% no-repeat;font:900 4cqh/1.1 system-ui;color:#142e56;overflow:hidden}
+.sunHome{position:absolute;inset:0;background:#0c0c0b;font:900 4cqh/1.1 system-ui;color:#142e56;overflow:hidden}
 .sunHome header,.sunHome header>div{display:flex;align-items:center;gap:1.6cqh}
 .sunHome header{position:absolute;right:max(2.5cqw,env(safe-area-inset-right));top:3cqh}
 .sunHome button,.arcHub button,.game-shell [role=dialog] button,.result-actions button,.cc-box button{
@@ -16,7 +16,7 @@
 .sunStage .sunPlay,.arcHub article>button:first-of-type,.result-actions button[data-autofocus],.cc-box button.cc-next{background:linear-gradient(#428cff,#075af6 58%,#1242cb);color:white;border-color:#aedfff;box-shadow:inset 0 .6cqh 1cqh #ffffff66,0 .8cqh #092d92,0 1.6cqh 2cqh #13295166;text-shadow:0 .35cqh #173b98}
 .sunStage .sunPlay{position:absolute;right:max(4cqw,env(safe-area-inset-right));bottom:16%;width:39%;height:15%;font:1000 min(7.8cqh,4.6cqw)/1 system-ui;border-radius:6cqh}
 .sunStats{position:absolute;bottom:4%;right:7%;width:33%;text-align:center;white-space:pre;font-size:min(3.8cqh,2.3cqw);background:var(--cream);padding:1.4cqh 0;border-radius:5cqh;box-shadow:0 .6cqh #c9aa88}
-.arcHub,.game-shell [role=dialog]:not(.result-screen){background:linear-gradient(#d5eeffba,#edf8fff5),url('/islands.webp') center/cover;color:#142e56}
+.arcHub,.game-shell [role=dialog]:not(.result-screen){background:#101010;color:#142e56}
 .arcHub{padding:3cqh 5cqw;font-size:clamp(13px,2.5cqh,19px)}
 .arcHub strong,.arcHub h2{color:#14346e;font-size:clamp(16px,4cqh,38px);font-weight:950}
 .arcHub small,.arcHub output{color:#354e72}
