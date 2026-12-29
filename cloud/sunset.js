@@ -1,47 +1,39 @@
-const sunsetSky=new Image()
-sunsetSky.src='/sunset/sky.webp'
+const skyBackdrop=new Image()
+skyBackdrop.decoding='async'
+skyBackdrop.src='/islands.webp'
 function sunsetPaint(ctx,width,height,sim){
- if(!sunsetSky.naturalWidth)return
- const offset=sim.player.x*.00045
- ctx.drawImage(sunsetSky,-width*.05*(1-Math.cos(offset)),0,width*1.1,height)
- ctx.fillStyle='#13094342'
- ctx.fillRect(0,0,width,height)
- ctx.fillStyle='#ffb0df'
- for(let i=0;i<21;i++){
-  const x=(i*.479+sim.time*.034)%1,y=(i*.293+sim.time*.06)%1
-  ctx.fillRect(width*x,height*y,width*.005,height*.005)
- }
+ if(!skyBackdrop.naturalWidth)return
+ const zoom=Math.max(width*1.1/skyBackdrop.naturalWidth,height/skyBackdrop.naturalHeight)
+ const w=skyBackdrop.naturalWidth*zoom,h=skyBackdrop.naturalHeight*zoom
+ ctx.drawImage(skyBackdrop,(width-w)*(.5-.5*Math.cos(sim.player.x*.00028)),(height-h)*.5,w,h)
 }
 function sunsetFloor(ctx,width,scroll){
- ctx.fillStyle='#20164c'
- ctx.fillRect(-20,300,width+40,220)
- for(let j=0;j<11;j++)for(let i=-1;i<width/42+2;i++){
-  const x=Math.floor(i*42-scroll%42+(j%2)*21),y=300+j*18
-  ctx.fillStyle=['#534388','#7262a8','#45397e','#67529a'][Math.abs(i+Math.floor(scroll/42)+j*3)%4]
-  ctx.fillRect(x,y,40,16)
-  ctx.fillStyle='#9c83d3';ctx.fillRect(x,y,38,3)
-  ctx.fillStyle='#281c60';ctx.fillRect(x+5,y+13,35,3)
+ ctx.fillStyle='#805039';ctx.fillRect(-20,300,width+40,220)
+ for(let j=0;j<6;j++){
+  const y=300+j*28
+  for(let i=-1;i<width/28+1;i++){
+   const x=i*28-scroll%28,odd=(i+j+Math.floor(scroll/28))&1
+   ctx.fillStyle=j?(odd?'#965d40':'#a76c48'):(odd?'#87d31e':'#a8e42d')
+   ctx.fillRect(x,y,29,28)
+  }
  }
- const fade=ctx.createLinearGradient(0,300,0,408)
- fade.addColorStop(0,'#130e4500');fade.addColorStop(1,'#120c3cf5')
- ctx.fillStyle=fade;ctx.fillRect(-20,300,width+40,220)
- ctx.fillStyle='#ffe1e2';ctx.fillRect(-20,300,width+40,4)
- ctx.fillStyle='#da8dda';ctx.fillRect(-20,304,width+40,4)
+ ctx.fillStyle='#dcff7f';ctx.fillRect(-20,300,width+40,4)
+ ctx.fillStyle='#509221';ctx.fillRect(-20,321,width+40,7)
+ ctx.fillStyle='#40253155';ctx.fillRect(-20,328,width+40,5)
 }
 function SunsetHome({save,level,onStart,onToggleMute,onOpenSelect,onOpenStats,onOpenCast,open}){
  const el=_.createElement
  const button=(label,action,props={})=>el('button',{type:'button',onClick:action,...props},label)
  return el('main',{className:'sunHome'},
-  el('header',null,button('🏆 Rankings',()=>open('rank')),
+  el('header',null,button('My record',onOpenStats),
    el('div',null,button(el('img',{src:'/avatars/'+(arcPlayer?.avatar||49)+'.webp',alt:''}),()=>open('profile'),{className:'sunProfile','aria-label':'Profile'}),
    button(save.mute?'🔇':'🔊',onToggleMute,{'aria-label':save.mute?'Unmute':'Mute'}))),
   el('div',{className:'sunStage'},
-   el('img',{className:'sunLogo',src:'/sunset/logo.webp',alt:'Skill Issue'}),
+   el('h1',{className:'sunLogo'},'SKILL',el('br'),'ISSUE'),
    button(save.totalDeaths||level>1?'CONTINUE':'PLAY',()=>h5Placement('start',onStart),{className:'sunPlay','data-autofocus':true}),
    el('div',{className:'sunStats'},save.totalDeaths+(save.totalDeaths===1?' death':' deaths')+'   |   ',el('b',null,'LV '+String(level).padStart(3,'0')))),
-  el('div',{className:'sunScene','aria-hidden':true},el('i'),el('span',null,'▲▲▲'),el('b',null,'⚑')),
-  el('nav',null,button('📅 Daily',()=>open('daily')),button('▦ Levels',onOpenSelect),
-   button('👾 Characters',onOpenCast,{'data-open-cast':true}),button('📊 My record',onOpenStats),
+  el('nav',null,button('📅 Daily',()=>open('daily')),button('🚩 Levels',onOpenSelect),
+   button('👕 Skins',onOpenCast,{'data-open-cast':true}),button('🏆 Rankings',()=>open('rank')),
    button('🪙 Credits',()=>openCredits(save.cowardCredits),{className:'cc-open'})))
 }
 function SunsetRanks({close,daily}){
