@@ -48,3 +48,4 @@
 .arcHub article button{margin:2px 0;min-height:34px;padding:4px}
 .arcHub p,.arcHub small{margin:3px 0}
 }
+.result-actions{padding:2px 3px max(5px,1.2cqh)}.result-actions button{flex-shrink:0}
